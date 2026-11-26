@@ -1,0 +1,46 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Siang Upper Multipurpose Project (SUMP) & Arunachal Pradesh Flood-Risk GIS Policy Audit",
+  "description": "Reproducible multi-DEM (COP30, AW3D30, GEDTM30), Brune sedimentation, deduplicated building-footprint (Google Open Buildings v3 + Overture Maps 2026-11-18.0), 5-basin HAND flood risk, NASA SWOT WSE, seismic/GLOF hazard, FTW 2024 cultivation loss, and GridSFM NER 16-bus DC-OPF audit of the proposed 11,000-11,200 MW Siang Upper Multipurpose Project.",
+  "codeRepository": "https://github.com/akshit-rgb/siang-upper-multipurpose-project-gis",
+  "url": "https://github.com/akshit-rgb/siang-upper-multipurpose-project-gis",
+  "author": [
+    {
+      "@type": "Person",
+      "identifier": "https://github.com/akshit-rgb",
+      "name": "akshit-rgb"
+    }
+  ],
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "Siang Upper Multipurpose Project",
+    "SUMP",
+    "Arunachal Pradesh",
+    "GIS",
+    "Copernicus GLO-30",
+    "AW3D30",
+    "GEDTM30",
+    "Overture Maps",
+    "Google Open Buildings",
+    "WorldPop 2026",
+    "HAND Flood Risk",
+    "HydroRIVERS",
+    "NASA SWOT",
+    "JRC Global Surface Water",
+    "HMAGLOFDB",
+    "GEM Global Active Faults",
+    "USGS ComCat",
+    "Fields of The World",
+    "ESA WorldCover",
+    "Dynamic World",
+    "GridSFM",
+    "DC-OPF"
+  ],
+  "spatialCoverage": [
+    "Upper Siang, Arunachal Pradesh, India (28.496N, 95.100E)",
+    "Arunachal Pradesh 5 Basins (Lohit, Kameng, Subansiri, Siang, Dibang)"
+  ]
+}

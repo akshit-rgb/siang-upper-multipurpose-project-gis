@@ -2,15 +2,16 @@
 
 # Siang Upper Multipurpose Project (SUMP) & Arunachal Pradesh Flood-Risk GIS Audit
 
-**Reproducible Multi-DEM, Hydrological, Seismic/GLOF, Agricultural, Building-Footprint & Power-Grid Policy Audit**
+**Open-Data Multi-DEM, Hydrological, Seismic/GLOF, Agricultural, Building-Footprint & Power-Grid Policy Audit**
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![CRS EPSG:32646](https://img.shields.io/badge/CRS-EPSG%3A32646%20%7C%20EPSG%3A7757-0F766E)](#strict-crs--data-standards)
-[![Copernicus GLO-30](https://img.shields.io/badge/DEM-COP30%20%7C%20AW3D30%20%7C%20GEDTM30-1D4ED8)](#dataset-inventory--temporal-epochs)
-[![Overture + Google Buildings](https://img.shields.io/badge/Buildings-319%2C707%20Corridor%20%7C%201.05M%20State-B45309)](#building-footprint-deduplication)
-[![GridSFM DC-OPF](https://img.shields.io/badge/Grid-NER%2016--Bus%20DC--OPF-7C3AED)](#6-ner-power-grid--evacuation-feasibility)
+[![Data Sources 22](https://img.shields.io/badge/Data%20Sources-22%20Open%20Datasets-0369A1)](DATA_SOURCES.md)
+[![Overture + Google Buildings](https://img.shields.io/badge/Buildings-319%2C707%20Corridor%20%7C%201.05M%20State-B45309)](outputs/tables/building_deduplication_summary.json)
+[![GridSFM DC-OPF](https://img.shields.io/badge/Grid-NER%2016--Bus%20DC--OPF-7C3AED)](outputs/tables/gridsfm_sump_orders_of_effect.md)
+[![AI Agent Index](https://img.shields.io/badge/AI%20Agents-llms.txt-111827)](llms.txt)
 
-[Key Findings](#executive-summary) • [Cartography](#visual-atlas) • [Analytical Figures](#analytical-figures) • [Pipeline Architecture](#pipeline-architecture) • [Tables & Reports](outputs/tables/master_summary_tables.md) • [Reproduction](#reproducing-the-audit)
+[Executive Summary](#executive-summary) • [Data Sources & APIs](DATA_SOURCES.md) • [Visual Atlas](#visual-atlas) • [Analytical Figures](#analytical-figures) • [Pipeline](#pipeline-architecture) • [FAQ](#frequently-asked-questions) • [Reproduction](#reproducing-the-audit)
 
 </div>
 
@@ -18,40 +19,50 @@
 
 ## Overview
 
-This repository contains an independent, end-to-end geospatial and power-systems audit of the proposed **Siang Upper Multipurpose Project (SUMP)** (`11,000–11,200 MW`, `280–300 m` dam height at the Parong–Dite Dime–Ugeng pour point `28.496°N, 95.100°E`, riverbed elevation `Z₀ = 244.19 m a.s.l.`) alongside a **state-wide 5-basin flood-risk screening** across **Arunachal Pradesh** (`Lohit`, `Kameng`, `Subansiri`, `Siang`, and `Dibang`).
+This repository provides a transparent, reproducible geospatial and power-systems audit of the proposed **Siang Upper Multipurpose Project (SUMP)** (`11,000–11,200 MW`, `280–300 m` dam height at the Parong–Dite Dime–Ugeng pour point `28.496°N, 95.100°E`, riverbed elevation `Z₀ = 244.19 m a.s.l.`) in **Upper Siang, Arunachal Pradesh, India**, paired with a **state-wide 5-basin flood-risk screening** (`Lohit`, `Kameng`, `Subansiri`, `Siang`, `Dibang`).
 
-The audit evaluates a single **Mega-Dam (`280 m` / `300 m` FRL)** against a **Modular Run-of-the-River (RoR) Cascade (`15–30 m` head)** and **Distributed Hybrid (`3.5 GW RoR + 1.5 GW Solar + 1 GW PHS`)** alternative across seven analytical dimensions:
-
-1. **Reservoir Storage & Sedimentation:** Multi-DEM cross-validation (`COP30`, `AW3D30`, `GEDTM30`), hydrologically connected Elevation–Area–Volume (`E-A-V`) curves, top-20 m active drawdown, and 50-year Brune sedimentation decay.
-2. **Human & Infrastructure Exposure:** Submergence accounting across `WorldPop 2026`, Survey of India (`SOI`) census villages, deduplicated `Google Open Buildings v3` + `Overture Maps 2026-11-18.0` structures, `Overture` roads/bridges, and `VIIRS` nighttime lights, normalized per `1,000 MW`.
-3. **5-Basin HAND Flood Risk & River Dynamics:** State-wide Height Above Nearest Drainage (`HAND <= 5 m` & `<= 10 m`), `JRC GSW v1.4`, `IMD` daily rainfall (`2020–2025`), `NASA SWOT RiverSP` (`297` valid observations across `9` reaches), and `D'Ering Wildlife Sanctuary` dry-season `Sentinel-2 NDWI` sandbar mapping.
-4. **Seismic Zone V, Upstream GLOFs & Resettlement:** `GEM` active faults, `USGS ComCat M4.5+` seismicity, `HMA` glacial lake expansion (`2016–2024`), `HMAGLOFDB v4.0` historical GLOFs upstream of Gelling, and contiguous arable land-for-land resettlement suitability.
-5. **Cultivation & Forest Loss:** Multi-epoch `ESA WorldCover v200 (10 m)`, `Dynamic World 2025–2026 (30 m)`, and `Fields of The World (FTW 2024 India)` boundary overlay.
-6. **Power-Grid Evacuation (`GridSFM` NER Testbed):** Anchored to North East India (`NER`) demand benchmarks (`~4.10 GW` NER peak; `~0.20 GW` Arunachal peak) via a `GridSFM`-schema 16-bus DC-OPF thermal & `N-1` contingency sweep.
+It benchmarks a single **Mega-Dam (`280 m` / `300 m` FRL)** against a **Modular Run-of-the-River (RoR) Cascade (`15–30 m` head)** and a **Distributed Hybrid (`3.5 GW RoR + 1.5 GW Solar + 1 GW PHS`)** across **22 open geospatial, hydrological, hazard, agricultural, and power-grid datasets** (full endpoints and provenance in **[DATA_SOURCES.md](DATA_SOURCES.md)**; machine-readable AI index in **[llms.txt](llms.txt)**).
 
 ---
 
 ## Executive Summary
 
-| Dimension | Mega-Dam (`280 m` / `300 m` FRL) | Modular RoR (`22.5 m` mid) / Hybrid | Key Takeaway |
+| Dimension | Mega-Dam (`280 m` / `300 m` FRL) | Modular RoR (`22.5 m` mid) / Hybrid | Key Finding |
 | --- | --- | --- | --- |
-| **Submerged Area** | `14,649.8 ha` / `16,218.2 ha` | `8,779.5 ha` (`-45.9%` vs. 300 m) | Top-20 m active storage is only `2.78–3.09 BCM` out of `15.16–18.26 BCM` total |
-| **50-Yr Brune Storage Loss** | `54.9%` (`6.84 BCM` left) / `46.8%` (`9.71 BCM` left) | Low-head gates pass monsoon sediment | `210–250 Mt/yr` sediment load erodes nearly half the storage within 50 years |
-| **Exposed Population (`WorldPop 2026`)** | `14,099` / `14,931` (`1,282–1,357 / GW`) | `777` (`70.6 / GW`, **`-94.8%`**) | `14–19` SOI villages affected (`Yingkiong Nt`, `Simong`, `Pugging`, `Gette`, `Pekong`, etc.) |
-| **Deduplicated Buildings** | `10,005` / `11,064` (`910–1,006 / GW`) | `543` (`49.4 / GW`, **`-95.1%`**) | Merged `Google v3 (conf >= 0.75)` + non-overlapping `Overture 2026` footprints |
-| **Roads Severed** | `192.29 km` / `216.99 km` | `24.52 km` (`-88.7%`) | `45–46` bridge/crossing nodes impacted under Mega-Dam vs. `25` under RoR |
-| **Cropland Submerged (`WorldCover 2021`)** | `405.83 ha` / `416.90 ha` (`31.8%` of district) | `51.65 ha` (`-87.6%`) | Only `6` contiguous `>= 10 ha` arable blocks (`301.32 ha`) exist in Upper Siang (**`0.72x–0.74x` deficit**) |
-| **Seismic & Upstream GLOF Hazard** | `72` M4.5+ quakes (`7` M6.0+) within `100 km` | Distributed nodes reduce single-point risk | Upstream lakes grew **`+33.95%`** (`5,721` -> `7,694` lakes; `+128.0 km²`); `94` historical GLOFs |
-| **NER Grid Evacuation (Siliguri Neck)** | **`349.2%` max branch load** (`9` overloads, `N-1` fail) | **`100.0%` max load (`N-1` feasible)** | `11 GW` wet-season output is `2.68x` NER peak & `55x` AR peak; winter lean drops to `~3.1 GW` |
+| **Submerged Area (`COP30`, `EPSG:32646`)** | `14,649.8 ha` / `16,218.2 ha` | `8,779.5 ha` (`-45.9%` vs. 300 m) | Top-20 m active storage is only `2.78–3.09 BCM` out of `15.16–18.26 BCM` total |
+| **50-Yr Brune Storage Decay (`210–250 Mt/yr`)** | `54.9%` lost (`6.84 BCM` left) / `46.8%` lost (`9.71 BCM` left) | Low-head gates pass monsoon sediment | Nearly half of reservoir capacity silts within 50 years |
+| **Exposed Population (`WorldPop 2026`, `EPSG:4326`)** | `14,099` / `14,931` (`1,282–1,357 / GW`) | `777` (`70.6 / GW`, **`-94.8%`**) | `14–19` SOI villages affected (`Yingkiong Nt`, `Simong`, `Pugging`, `Gette`, `Pekong`) |
+| **Deduplicated Buildings (`Google v3 + Overture 2026`)** | `10,005` / `11,064` (`910–1,006 / GW`) | `543` (`49.4 / GW`, **`-95.1%`**) | `319,707` unique corridor footprints (`1,046,693` state-wide) with zero double-counting |
+| **Roads Severed (`Overture 2026-11-18.0`)** | `192.29 km` / `216.99 km` | `24.52 km` (`-88.7%`) | `45–46` bridge/crossing nodes impacted under Mega-Dam vs. `25` under RoR |
+| **Cropland Submerged (`ESA WorldCover v200`)** | `405.83 ha` / `416.90 ha` (`31.8%` of district) | `51.65 ha` (`-87.6%`) | Only `6` contiguous `>= 10 ha` arable blocks (`301.32 ha`) exist in Upper Siang (**`0.72x–0.74x` deficit**) |
+| **Seismic & Upstream GLOF Hazard** | `72` M4.5+ quakes (`7` M6.0+) within `100 km` | Distributed nodes avoid single-point risk | Upstream glacial lakes grew **`+33.95%`** (`5,721` -> `7,694`; `+128.0 km²`); `94` historical GLOFs |
+| **NER Grid Evacuation (Siliguri Neck)** | **`349.2%` max branch load** (`9` overloads, `N-1` fail) | **`100.0%` max load (`N-1` feasible)** | `11 GW` wet-season output is `2.68x` NER peak (`4.1 GW`) & `55x` AR peak (`0.2 GW`) |
 
 > [!NOTE]
 > **Conservative Lower-Bound Floor:** Remote biophysical totals (`WorldCover`, `Dynamic World`, `FTW`, and `Overture`/`Google` footprints) represent a conservative lower-bound floor and exclude unmapped customary *jhum* shifting cultivation, *Ayung* community fisheries, *Mithun* free-range grazing commons, and sacred *epum* groves.
 
 ---
 
+## Primary Data Sources & Provenance
+
+> Full API endpoints, Planetary Computer STAC collections, DuckDB S3 paths, OpenTopography COG URLs, NASA Hydrocron queries, temporal epochs, and citations are documented in **[DATA_SOURCES.md](DATA_SOURCES.md)**.
+
+| Category | Datasets & Versions | Native Resolution / Coverage | Audit Script |
+| --- | --- | --- | --- |
+| **Elevation / Terrain** | `Copernicus GLO-30 (v2022)`, `ALOS AW3D30` (Planetary Computer), `GEDTM30` Bare-Earth DTM (`v1.2`, OpenTopography) | 30 m (`EPSG:32646` / `EPSG:7757`) | [`mod1_dem_volume_brune.py`](scripts/mod1_dem_volume_brune.py) |
+| **Population & Census** | `WorldPop 2026 Constrained (R2025A)`, `Survey of India (SOI) 2011` Village Boundaries (`5,803` polygons) | 100 m (`EPSG:4326`) & Vector SHP | [`mod2_exposure_comparison.py`](scripts/mod2_exposure_comparison.py) |
+| **Buildings & Roads** | `Google Open Buildings v3` (`conf >= 0.75`), `Overture Maps 2026-11-18.0` Buildings & Transportation (`DuckDB S3`) | `319,707` corridor / `1,046,693` Arunachal | [`deduplicate_buildings.py`](scripts/deduplicate_buildings.py), [`fetch_arunachal_buildings.py`](scripts/fetch_arunachal_buildings.py) |
+| **Hydrology & Flood** | `HydroRIVERS v10`, `WhiteboxTools HAND`, `JRC Global Surface Water v1.4`, `NASA SWOT RiverSP (Hydrocron)`, `IMD Rainfall (2020–2025)` | 30 m / 90 m / 0.25° / `297` SWOT obs | [`mod3_flood_hydrology.py`](scripts/mod3_flood_hydrology.py) |
+| **Protected Areas** | `PM GatiShakti / MoEFCC` Wildlife Sanctuaries (`D'Ering WLS = 20,231.8 ha`) + `Sentinel-2 Dry NDWI` | 30 m + Vector GPKG | [`fetch_missing_all.py`](scripts/fetch_missing_all.py), [`mod3_flood_hydrology.py`](scripts/mod3_flood_hydrology.py) |
+| **Seismic & GLOF** | `GEM Global Active Faults`, `USGS ComCat M4.5+ (1900–2026)`, `HMA Glacial Lakes (2016–2024)`, `HMAGLOFDB v4.0` | `16,195` faults / `367` quakes / `94` GLOFs | [`mod4_seismic_glof_resettlement.py`](scripts/mod4_seismic_glof_resettlement.py) |
+| **Agriculture & Nightlights** | `ESA WorldCover v200 (2021)`, `Dynamic World (2025–2026)`, `Fields of The World (FTW 2024 India)`, `VIIRS NTL (2025–2026)` | 10 m / 30 m / GeoParquet / 500 m | [`mod6_ftw_cultivation_loss.py`](scripts/mod6_ftw_cultivation_loss.py) |
+| **Power Grid (`GridSFM`)** | `microsoft/GridSFM` `.pyg.json` schema + 16-bus NER `DC-OPF` anchored to `NER 4.1 GW`, `Assam 2.73 GW`, `AR 0.20 GW` | 16-bus EHV (`400 kV` / Siliguri neck) | [`gridsfm_ner_sump_analysis.py`](scripts/gridsfm_ner_sump_analysis.py) |
+
+---
+
 ## Visual Atlas
 
-All cartographic figures are rendered at **300 DPI** with multi-directional hillshading, metric scalebars, north arrows, and Arunachal/NE India locator insets.
+All cartographic outputs are rendered at **300 DPI** with multi-directional hillshading, metric scalebars, north arrows, and Arunachal Pradesh / NE India locator insets.
 
 ### Map 1 — Upper Siang Submergence: Mega-Dam (`280 m / 300 m`) vs. Modular RoR (`15–30 m`)
 ![Map 1: Mega-Dam vs Modular RoR Submergence](outputs/maps/map1_mega_vs_modular.png)
@@ -166,33 +177,18 @@ flowchart LR
 - **`EPSG:32646`** (*WGS 84 / UTM Zone 46N*): Upper Siang reservoir volume, multi-DEM validation, resettlement suitability, and cropland/forest area math.
 - **Native `EPSG:4326`** (`float64`, `-99999` masked): Constrained `WorldPop 2026` population sums to avoid resampling distortion.
 
-<details>
-<summary><strong>Dataset Inventory & Temporal Epochs (22 Sources)</strong></summary>
+---
 
-| Dataset | Epoch | Resolution / Type | Status |
-| --- | --- | --- | --- |
-| Copernicus GLO-30 DEM | 2011–2015 (v2022) | 30 m COG VRT | Active |
-| AW3D30 DSM | 2006–2011 | 30 m GeoTIFF | Active (`RMSE 106.99 m`) |
-| GEDTM30 DTM (Bare Earth) | 2006–2015 (v1.2) | 30 m DTM | Active (Canopy `+12.15 m`) |
-| WorldPop 2026 Constrained | 2026 (R2025A) | 100 m `EPSG:4326` | Active |
-| SOI Village Boundaries | 2011 Census / SOI | 5,803 polygons | Active |
-| Overture Maps Buildings & Roads | 2026-11-18.0 | 178,420 bldgs + roads | Active |
-| Google Open Buildings | v3 (`conf >= 0.75`) | 263,500 polygons | Active |
-| Deduplicated Buildings (Corridor & State) | v3 + 2026-11-18.0 | 319,707 / 1,046,693 | Active |
-| ESA WorldCover v200 | 2021 | 10 m GeoTIFF | Active |
-| Dynamic World Dry Composite | 2025–2026 | 30 m GeoTIFF/VRT | Active |
-| Fields of The World (FTW India) | 2024 Release | GeoParquet (`10,013` IN / `20` AP) | Active |
-| VIIRS Nighttime Lights | 2025–2026 | 500 m GeoTIFF | Active |
-| Sentinel-1 VV/RTC Monsoon vs Dry | 2024 (PC RTC) | 90 m dB Composite | Not Present (JRC GSW used) |
-| JRC Global Surface Water v1.4 | 1984–2021 | 30 m Occurrence/Seasonality | Active |
-| Sentinel-2 NDWI & D'Ering WLS | 2020–2026 + GatiShakti | 30 m + WLS GPKG | Active |
-| GEM Global Active Faults | 2020+ | 16,195 LineStrings | Active |
-| USGS ComCat M4.5+ Earthquakes | 1900–2026 | 367 events CSV | Active |
-| HMA Glacial Lakes & HMAGLOFDB v4.0 | 2016–2024 / v4.0 | Shapefiles + CSV | Active |
-| IMD Gridded Daily Rainfall | 2020–2025 (6 yr) | 0.25 deg NetCDF | Active |
-| NASA SWOT RiverSP (Hydrocron) | 2023–2026 | Hydrocron CSV (`297` obs) | Active |
+## Frequently Asked Questions
 
-</details>
+**What DEM and elevation data sources are used for the Upper Siang reservoir volume?**  
+The primary Elevation–Area–Volume (`E-A-V`) curve uses **Copernicus GLO-30 (`COP30`, 30 m)** anchored at `28.496°N, 95.100°E` (`Z₀ = 244.19 m a.s.l.`), cross-validated against **JAXA ALOS `AW3D30` DSM** (`RMSE = 106.99 m`, Planetary Computer STAC) and **OpenTopography `GEDTM30` Bare-Earth DTM** (`+12.15 m` mean valley canopy offset). See [DATA_SOURCES.md](DATA_SOURCES.md#1-digital-elevation-models-dem--dsm--dtm).
+
+**How are building footprints counted without double-counting Google and Overture Maps?**  
+`deduplicate_buildings.py` and `fetch_arunachal_buildings.py` merge **Google Open Buildings v3** (`confidence >= 0.75`) with **Overture Maps (`2026-11-18.0`)** in metric `EPSG:32646`, removing Overture footprints that overlap Google footprints by `>= 10%` of `min(area)` or share centroid containment. This yields `319,707` unique structures in the Siang corridor and `1,046,693` across Arunachal Pradesh.
+
+**Which datasets are used for Arunachal Pradesh flood, GLOF, and agricultural impact analysis?**  
+Flood screening combines **HydroRIVERS v10**, **WhiteboxTools HAND**, **JRC Global Surface Water v1.4**, **NASA SWOT RiverSP (Hydrocron)**, **IMD 0.25° rainfall (`2020–2025`)**, and **PM GatiShakti / Sentinel-2 NDWI** (`D'Ering WLS`). Hazard and cropland audits use **GEM Active Faults**, **USGS ComCat (`M4.5+`)**, **HMA Glacial Lakes (`2016–2024`)**, **HMAGLOFDB v4.0**, **ESA WorldCover v200**, **Dynamic World (`2025–2026`)**, and **Fields of The World (`FTW 2024 India`)**.
 
 ---
 
@@ -200,13 +196,17 @@ flowchart LR
 
 ```text
 siang-upper-multipurpose-project-gis/
-├── README.md
-├── .gitignore                        # Excludes >5 GB raw rasters, GPKGs, ZIPs & external clones
+├── README.md                         # Overview, visual atlas, findings & FAQ
+├── DATA_SOURCES.md                   # Complete 22-dataset provenance, APIs & endpoints
+├── llms.txt                          # Machine-readable AI agent index
+├── CITATION.cff                      # Citation metadata (GitHub Cite widget)
+├── codemeta.json                     # JSON-LD / Schema.org software & dataset metadata
+├── .gitignore                        # Excludes ~5.7 GB raw rasters, GPKGs, ZIPs & external clones
 ├── scripts/
 │   ├── sump_common.py                # Shared CRS, bboxes, pour point & dataset discovery
 │   ├── step0_audit.py                # Workspace audit & VRT rebuild
-│   ├── step0b_fetch_missing.py       # Secondary raster/vector fetchers
-│   ├── fetch_missing_all.py          # Planetary Computer, OpenTopo, GEE & Hydrocron downloads
+│   ├── step0b_fetch_missing.py       # Corridor Google/Overture & SWOT Hydrocron fetchers
+│   ├── fetch_missing_all.py          # Planetary Computer, OpenTopo, JRC GSW, GatiShakti & SWOT
 │   ├── fetch_arunachal_buildings.py  # State-wide Overture + Google Open Buildings ingestion
 │   ├── deduplicate_buildings.py      # Spatial IoU/containment deduplication (v3 + Overture)
 │   ├── mod1_dem_volume_brune.py      # Multi-DEM E-A-V curves & 50-yr Brune decay
@@ -230,16 +230,15 @@ siang-upper-multipurpose-project-gis/
 
 ## Reproducing the Audit
 
-> **Large Geospatial Files:** Raw/derived rasters and GeoPackages (`data_active/`, `_archive_zips/`, `_external_repos/`, `*.tif`, `*.nc`, `*.gpkg`, `*.shp`, `*.gdb`, `*.parquet`, totaling ~5.7 GB) are excluded via `.gitignore`. All analytical outputs (`outputs/maps/`, `outputs/charts/`, `outputs/tables/`) are committed directly for inspection.
+> **Large Geospatial Files:** Raw/derived rasters and GeoPackages (`data_active/`, `_archive_zips/`, `_external_repos/`, `*.tif`, `*.nc`, `*.gpkg`, `*.shp`, `*.gdb`, `*.parquet`) are excluded via [.gitignore](.gitignore). All analytical outputs (`outputs/maps/`, `outputs/charts/`, `outputs/tables/`) are committed directly for inspection.
 
 ### 1. Environment Setup
-Install Python 3.11+ with the geospatial and optimization stack:
 ```bash
-pip install geopandas rasterio shapely pyproj numpy pandas scipy matplotlib cartopy matplotlib-scalebar duckdb whitebox networkx
+pip install geopandas rasterio shapely pyproj numpy pandas scipy matplotlib cartopy matplotlib-scalebar duckdb whitebox networkx requests mercantile open-buildings
 ```
 
 ### 2. Fetch Open Datasets & Deduplicate Buildings
-Place local `Copernicus GLO-30`, `HydroRIVERS v10`, `SOI` village boundaries, and `IMD` NetCDF inputs inside `data_active/`, then run the acquisition and deduplication scripts:
+Place local `Copernicus GLO-30`, `HydroRIVERS v10`, `SOI` village boundaries, and `IMD` NetCDF inputs inside `data_active/`, then run:
 ```bash
 python scripts/step0_audit.py
 python scripts/fetch_missing_all.py
@@ -248,7 +247,6 @@ python scripts/deduplicate_buildings.py
 ```
 
 ### 3. Run Analysis Modules
-Run Modules 1–5 together or execute Modules 6 & 7 individually:
 ```bash
 python scripts/run_all_modules.py
 python scripts/mod6_ftw_cultivation_loss.py
@@ -261,6 +259,7 @@ python scripts/render_latex_to_png.py
 
 ## Output Reports & Tables
 
+- **Data Sources & Endpoints:** [DATA_SOURCES.md](DATA_SOURCES.md)
 - **Master Policy Audit Tables:** [outputs/tables/master_summary_tables.md](outputs/tables/master_summary_tables.md)
 - **GridSFM NER Power-Grid Multi-Order Matrix:** [outputs/tables/gridsfm_sump_orders_of_effect.md](outputs/tables/gridsfm_sump_orders_of_effect.md)
 - **Combined LaTeX Tables:** [outputs/tables/all_tables_combined.tex](outputs/tables/all_tables_combined.tex)

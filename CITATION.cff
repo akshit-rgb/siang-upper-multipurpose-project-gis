@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "Siang Upper Multipurpose Project (SUMP) & Arunachal Pradesh Flood-Risk Policy Audit"
+message: "If you use the geospatial pipeline, deduplicated building summaries, hydrological screening, or GridSFM NER power-grid analysis from this repository, please cite it using this metadata."
+type: software
+authors:
+  - alias: akshit-rgb
+repository-code: "https://github.com/akshit-rgb/siang-upper-multipurpose-project-gis"
+url: "https://github.com/akshit-rgb/siang-upper-multipurpose-project-gis"
+abstract: >-
+  Independent, reproducible GIS, hydrological, seismic/GLOF, agricultural (FTW 2024,
+  ESA WorldCover, Dynamic World), deduplicated building-footprint (Google Open Buildings v3
+  + Overture Maps 2026-11-18.0), and North East India power-grid (GridSFM 16-bus DC-OPF)
+  policy audit comparing the proposed 11,000–11,200 MW (280–300 m) Siang Upper Multipurpose
+  Project (SUMP) Mega-Dam against Modular Run-of-the-River (RoR) and Distributed Hybrid
+  alternatives alongside an Arunachal Pradesh 5-basin HAND flood-risk screening.
+keywords:
+  - Siang Upper Multipurpose Project
+  - SUMP
+  - Arunachal Pradesh
+  - Brahmaputra
+  - GIS
+  - Hydropower
+  - Run-of-the-River
+  - Copernicus GLO-30
+  - Brune Sedimentation
+  - HAND Flood Risk
+  - Overture Maps
+  - Google Open Buildings
+  - WorldPop
+  - NASA SWOT
+  - GLOF
+  - HMAGLOFDB
+  - Fields of The World
+  - GridSFM
+  - DC-OPF
+  - North East India Grid
