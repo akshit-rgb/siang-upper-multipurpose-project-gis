@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Siang Upper Multipurpose Project (SUMP) & Arunachal Pradesh Flood-Risk Policy Audit"
+title: "Siang Upper Multipurpose Project (SUMP) GIS Analysis & Arunachal Pradesh Flood-Risk Policy Audit"
 message: "If you use the geospatial pipeline, deduplicated building summaries, hydrological screening, or GridSFM NER power-grid analysis from this repository, please cite it using this metadata."
 type: software
 authors:

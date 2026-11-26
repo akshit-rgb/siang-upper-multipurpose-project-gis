@@ -1,6 +1,6 @@
-# Siang Upper Multipurpose Project (SUMP) & Arunachal Pradesh Flood-Risk GIS Audit
+# Siang Upper Multipurpose Project (SUMP) GIS Analysis & Arunachal Pradesh Flood-Risk Audit
 
-> Independent, reproducible geospatial, hydrological, seismic/GLOF, agricultural (`FTW 2024`), building-footprint (`Google Open Buildings v3` + `Overture Maps 2026-11-18.0`), and North East India (`NER`) power-grid (`GridSFM` / DC-OPF) policy audit of the proposed `11,000–11,200 MW` (`280–300 m`) Siang Upper Multipurpose Project (`28.496°N, 95.100°E`, `Z0 = 244.19 m a.s.l.`) and Arunachal Pradesh 5-basin flood risk (`Lohit`, `Kameng`, `Subansiri`, `Siang`, `Dibang`).
+> Independent, reproducible geospatial, hydrological, seismic/GLOF, agricultural (`FTW 2024`), building-footprint (`Google Open Buildings v3` + `Overture Maps 2026-11-18.0`), and North East India (`NER`) power-grid (`GridSFM` / DC-OPF) analysis and policy audit of the proposed `11,000–11,200 MW` (`280–300 m`) Siang Upper Multipurpose Project (`28.496°N, 95.100°E`, `Z0 = 244.19 m a.s.l.`) and Arunachal Pradesh 5-basin flood risk (`Lohit`, `Kameng`, `Subansiri`, `Siang`, `Dibang`).
 
 - Canonical Repository: https://github.com/akshit-rgb/siang-upper-multipurpose-project-gis
 - Strict Metric CRS: `EPSG:32646` (Upper Siang corridor) and `EPSG:7757` (Arunachal Pradesh state-wide)

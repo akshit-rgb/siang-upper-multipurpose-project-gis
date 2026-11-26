@@ -1,7 +1,7 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "Siang Upper Multipurpose Project (SUMP) & Arunachal Pradesh Flood-Risk GIS Policy Audit",
+  "name": "Siang Upper Multipurpose Project (SUMP) GIS Analysis & Arunachal Pradesh Flood-Risk Policy Audit",
   "description": "Reproducible multi-DEM (COP30, AW3D30, GEDTM30), Brune sedimentation, deduplicated building-footprint (Google Open Buildings v3 + Overture Maps 2026-11-18.0), 5-basin HAND flood risk, NASA SWOT WSE, seismic/GLOF hazard, FTW 2024 cultivation loss, and GridSFM NER 16-bus DC-OPF audit of the proposed 11,000-11,200 MW Siang Upper Multipurpose Project.",
   "codeRepository": "https://github.com/akshit-rgb/siang-upper-multipurpose-project-gis",
   "url": "https://github.com/akshit-rgb/siang-upper-multipurpose-project-gis",

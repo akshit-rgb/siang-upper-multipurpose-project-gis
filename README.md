@@ -1,8 +1,8 @@
 <div align="center">
 
-# Siang Upper Multipurpose Project (SUMP) & Arunachal Pradesh Flood-Risk GIS Audit
+# Siang Upper Multipurpose Project (SUMP) GIS Analysis & Arunachal Pradesh Flood-Risk Audit
 
-**Open-Data Multi-DEM, Hydrological, Seismic/GLOF, Agricultural, Building-Footprint & Power-Grid Policy Audit**
+**Open-Data Geospatial, Multi-DEM, Hydrological, Seismic/GLOF, Agricultural, Building-Footprint & Power-Grid Analysis**
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![CRS EPSG:32646](https://img.shields.io/badge/CRS-EPSG%3A32646%20%7C%20EPSG%3A7757-0F766E)](#strict-crs--data-standards)
