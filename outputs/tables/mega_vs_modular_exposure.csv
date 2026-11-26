@@ -1,0 +1,10 @@
+scenario,group,submerged_area_ha,worldpop_2026_pop,soi_villages_affected,soi_pop_area_weighted,overture_buildings_count,overture_building_area_ha,google_open_buildings_count,deduplicated_buildings_count,deduplicated_building_area_ha,deduplicated_buildings_per_1000mw,worldcover_cropland_ha,worldcover_forest_ha,worldcover_shrub_grass_ha,worldcover_builtup_ha,dynamic_world_cropland_ha,overture_roads_severed_km,bridge_crossing_nodes,viirs_ntl_share_pct,pop_per_1000mw,soi_pop_per_1000mw,buildings_per_1000mw,cropland_ha_per_1000mw,roads_km_per_1000mw
+Mega-Dam 280 m (COP30),Mega-Dam,14649.75,14098.8,14,8912.1,5982,49.749,7411,10005,92.654,909.5,405.83,11292.56,52.71,130.85,162.54,192.29,45,2.88,1281.7,810.2,543.8,36.89,17.48
+Mega-Dam 300 m (COP30),Mega-Dam,16218.18,14931.4,19,9409.0,6578,54.422,8241,11064,101.687,1005.8,416.9,12801.29,57.92,137.68,169.02,216.99,46,3.1,1357.4,855.4,598.0,37.9,19.73
+Mega-Dam 280 m (-5 m sens.),Sensitivity,14257.26,13869.9,13,8827.7,5758,47.985,7118,9615,89.127,874.1,398.86,10915.33,51.23,128.17,160.38,185.96,45,2.83,1260.9,802.5,523.5,36.26,16.91
+Mega-Dam 280 m (+5 m sens.),Sensitivity,15063.84,14341.8,16,9129.8,6264,52.029,7821,10518,97.207,956.2,409.17,11676.39,53.55,134.83,164.97,199.44,45,2.93,1303.8,830.0,569.5,37.2,18.13
+Mega-Dam 300 m (-5 m sens.),Sensitivity,15823.98,14741.9,18,9344.6,6514,53.969,8157,10954,100.817,995.8,415.46,12415.55,56.57,137.17,168.12,211.92,45,3.09,1340.2,849.5,592.2,37.77,19.27
+Mega-Dam 300 m (+5 m sens.),Sensitivity,16614.99,15118.2,19,9560.4,6666,55.068,8345,11208,102.847,1018.9,418.18,13190.85,57.79,137.25,170.19,222.47,46,3.14,1374.4,869.1,606.0,38.02,20.22
+Modular RoR 15 m,Modular RoR,7876.17,620.3,7,872.2,271,1.398,301,428,2.452,38.9,36.05,4522.57,123.45,3.74,23.49,19.74,23,1.23,56.4,79.3,24.6,3.28,1.79
+Modular RoR 22.5 m (mid),Modular RoR,8779.5,777.0,9,889.9,350,1.877,375,543,3.226,49.4,51.65,5326.43,129.47,4.72,29.43,24.52,25,1.34,70.6,80.9,31.8,4.7,2.23
+Modular RoR 30 m,Modular RoR,9618.57,976.5,9,976.7,437,2.299,464,672,3.91,61.1,67.47,6103.63,134.33,5.8,35.73,29.95,26,1.46,88.8,88.8,39.7,6.13,2.72

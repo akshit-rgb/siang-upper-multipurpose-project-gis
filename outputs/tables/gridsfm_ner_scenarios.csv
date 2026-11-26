@@ -1,0 +1,6 @@
+Scenario,Proposed Upper Siang MW,Ratio to NER Peak (4.1 GW),Ratio to AR Peak (0.2 GW),Exported via Siliguri (MW),Max Corridor Loading (%),Overloaded Branches,DC-OPF Thermal Feasible,N-1 Corridor Feasible,Solver / Notes
+1. NER Baseline (Current ~4.1 GW Peak),0,0.00x,0.0x,1400.0,73.3,0,Yes,Yes,Existing NER hydro/gas; zero SUMP
+"2. SUMP Mega-Dam (Wet Monsoon 11 GW, Existing Grid)",11000,2.68x,55.0x,12400.0,349.2,9,No (Overload),No (Contingency Fail),Forced 11 GW must-run; existing Siliguri ~4.2 GW corridor
+3. SUMP Mega-Dam (Dry Winter ~3.1 GW Lean Inflow),3100,0.76x,15.5x,4200.0,100.0,0,Yes,Yes,Winter lean discharge (~28% PLF); export line underutilized
+"4. Modular RoR Cascade (4.4 GW Staged, 15-30 m Head)",4400,1.07x,22.0x,4950.0,100.0,0,Yes,Yes,Staged RoR + modest 400 kV reinforcement
+5. Distributed Hybrid (3.5 GW RoR + 1.5 GW Solar + 1 GW PHS),3500,0.85x,17.5x,4950.0,100.0,0,Yes,Yes,Dry-season NER solar + pumped hydro complementarity

@@ -1,0 +1,6 @@
+basin,basin_area_km2,hand_le_5m_km2,hand_le_5m_pct,hand_le_10m_km2,basin_worldpop_2026,exposed_pop_hand5m,exposed_pop_hand10m,pct_pop_hand5m,basin_soi_census_pop,exposed_soi_pop_hand5m,exposed_soi_pop_hand10m,pct_soi_pop_hand5m,basin_buildings_overture,exposed_bld_hand5m,exposed_bld_hand10m,sentinel1_flood_anomaly_km2,jrc_gsw_water_km2
+Lohit,16478.7,791.49,4.8,1266.86,478618.0,99406.0,194623.0,20.77,361022.0,64644.0,122236.0,17.91,272136,52023,105480,N/A (Not Present),229.59
+Kameng,15680.9,279.04,1.78,328.25,375811.0,49799.0,73818.0,13.25,349934.0,46842.0,48972.0,13.39,194732,23438,32189,N/A (Not Present),45.83
+Subansiri,20864.7,473.56,2.27,540.66,360691.0,70154.0,97632.0,19.45,405240.0,34149.0,44538.0,8.43,230987,45963,61169,N/A (Not Present),54.61
+Siang,16558.5,556.55,3.36,807.79,344766.0,39802.0,66310.0,11.54,208252.0,28374.0,44724.0,13.62,250295,24497,40975,N/A (Not Present),250.25
+Dibang,12501.5,314.6,2.52,431.65,97001.0,4641.0,9225.0,4.78,59275.0,2993.0,3926.0,5.05,55583,2303,4793,N/A (Not Present),174.55

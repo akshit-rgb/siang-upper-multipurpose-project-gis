@@ -1,0 +1,4 @@
+Scenario,Area (ha),WorldPop 2026,SOI Pop,Villages,Google Bldgs,Overture/OSM,Dedup. Unique Bldgs,WorldCover Crop (ha),DynWorld Crop (ha),Roads (km),Dedup. Bldg / 1000 MW
+Mega-Dam 280 m (COP30),14649.75,14098.8,8912.1,14,7411,5982,10005,405.83,162.54,192.29,909.5
+Mega-Dam 300 m (COP30),16218.18,14931.4,9409.0,19,8241,6578,11064,416.9,169.02,216.99,1005.8
+Modular RoR 22.5 m (mid),8779.5,777.0,889.9,9,375,350,543,51.65,29.43,24.52,49.4

@@ -1,0 +1,26 @@
+{
+  "sentinel1_present": false,
+  "jrc_gsw_present": true,
+  "arunachal_buildings_present": true,
+  "arunachal_buildings_source": "deduplicated_buildings_arunachal.gpkg",
+  "dering_wdpa_present": true,
+  "dering_s2_ndwi_present": true,
+  "dering_audit": {
+    "present": true,
+    "sanctuary_area_ha": 20231.8,
+    "exposed_chapori_sandbar_ha": 11369.4,
+    "dry_water_channel_ha": 2452.1
+  },
+  "swot_csv_count": 9,
+  "swot_valid_obs": 297,
+  "imd_rainfall": {
+    "years_count": 6,
+    "years_range": "2020-2025",
+    "gev_fitted": false,
+    "empirical_1day_mean_mm": 70.0,
+    "empirical_1day_max_mm": 94.4,
+    "empirical_3day_mean_mm": 160.4,
+    "empirical_3day_max_mm": 238.6,
+    "grid_peak_1day_max_mm": 236.8
+  }
+}

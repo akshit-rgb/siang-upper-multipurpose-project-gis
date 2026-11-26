@@ -1,0 +1,34 @@
+# Large raw/derived spatial data & archives (exceed GitHub limits)
+_archive_zips/
+data_active/
+_external_repos/
+outputs/*.gpkg
+
+# Geospatial raster & vector binary formats
+*.tif
+*.tiff
+*.vrt
+*.nc
+*.zip
+*.gpkg
+*.gdb/
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.fix
+*.parquet
+
+# Python & LaTeX build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.aux
+*.log
+*.pdf
+*.toc
+*.out
+.vscode/

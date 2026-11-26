@@ -1,0 +1,14 @@
+{
+  "corridor_bbox_4326": [
+    94.5,
+    27.8,
+    95.6,
+    29.2
+  ],
+  "google_open_buildings_count": 263500,
+  "overture_osm_buildings_count": 178420,
+  "overlapping_overture_osm_removed": 122213,
+  "non_overlapping_overture_osm_added": 56207,
+  "deduplicated_unique_buildings_count": 319707,
+  "deduplicated_total_footprint_ha": 2955.52
+}

@@ -1,0 +1,11 @@
+scenario,ftw_2024_fields,wc2021_cropland_ha,wc2021_pct_district_crop,wc2021_crop_ha_per_1000mw,dw2526_crops_ha,dw2526_pct_district_crop,dw2526_crop_ha_per_1000mw,wc2021_shrub_grass_ha,wc2021_forest_ha
+Upper Siang District (Total),N/A (No FTW 2024 chips in gorge),1310.51,100.0,N/A (Baseline),796.68,100.0,N/A (Baseline),42745.67,580010.56
+Mega-Dam 280 m (COP30),N/A (No FTW 2024 chips in gorge),405.83,30.97,36.89,162.54,20.4,14.78,52.71,11292.56
+Mega-Dam 300 m (COP30),N/A (No FTW 2024 chips in gorge),416.9,31.81,37.9,169.02,21.22,15.37,57.92,12801.29
+Mega-Dam 280 m (-5 m sens.),N/A (No FTW 2024 chips in gorge),398.86,30.44,36.26,160.38,20.13,14.58,51.23,10915.33
+Mega-Dam 280 m (+5 m sens.),N/A (No FTW 2024 chips in gorge),409.17,31.22,37.2,164.97,20.71,15.0,53.55,11676.39
+Mega-Dam 300 m (-5 m sens.),N/A (No FTW 2024 chips in gorge),415.46,31.7,37.77,168.12,21.1,15.28,56.57,12415.55
+Mega-Dam 300 m (+5 m sens.),N/A (No FTW 2024 chips in gorge),418.18,31.91,38.02,170.19,21.36,15.47,57.79,13190.85
+Modular RoR 15 m,N/A (No FTW 2024 chips in gorge),36.05,2.75,3.28,23.49,2.95,2.14,123.45,4522.57
+Modular RoR 22.5 m (mid),N/A (No FTW 2024 chips in gorge),51.65,3.94,4.7,29.43,3.69,2.68,129.47,5326.43
+Modular RoR 30 m,N/A (No FTW 2024 chips in gorge),67.47,5.15,6.13,35.73,4.48,3.25,134.33,6103.63

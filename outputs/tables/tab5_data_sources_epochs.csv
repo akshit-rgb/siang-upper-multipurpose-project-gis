@@ -1,0 +1,23 @@
+Dataset,Epoch,Resolution / Type,Status
+Copernicus GLO-30 DEM,2011-2015 (v2022),30 m COG VRT,Active (Local VRT)
+AW3D30 DSM,2006-2011,30 m GeoTIFF,Active (PC ALOS DSM; RMSE 106.99 m)
+GEDTM30 DTM (Bare Earth),2006-2015 (v1.2),30 m DTM,Active (OpenTopo 30m BE; Canopy +12.15 m)
+WorldPop 2026 Constrained,2026 (R2025A),100 m EPSG:4326,Active (GEE WorldPop 100m EPSG:4326)
+SOI Village Boundaries,2011 Census / SOI,"5,803 polygons",Active (Local SHP)
+Overture Maps Buildings (Siang Corridor),2026-11-18.0,"178,420 polygons",Active (Siang Corridor GPKG)
+Overture Maps Roads (Siang Corridor),2026-11-18.0,Segment GPKG,Active (DuckDB S3 Siang Corridor)
+opengeos / Google Open Buildings,v3,"263,500 (Conf >= 0.75)",Active (Siang Corridor GPKG)
+Deduplicated Buildings (Siang Corridor),v3 + 2026-11-18.0,Siang Corridor GPKG,"Active (319,707 Unique Siang Corridor GPKG)"
+State-Wide Arunachal Buildings (5-Basin),v3 + 2026-11-18.0,Arunachal GPKG,Active (deduplicated_buildings_arunachal.gpkg)
+ESA WorldCover v200,2021,10 m GeoTIFF,Active (agricultural_data)
+Dynamic World Dry Composite,2025-2026,30 m GeoTIFF/VRT,Active (GEE Dynamic World VRT)
+Fields of The World (FTW India),2024 Release,GeoParquet (India),"Active (2024 Release; 10,013 India / 20 AP)"
+VIIRS Nighttime Lights,2025-2026,500 m GeoTIFF,Active (GEE VIIRS 500m)
+Sentinel-1 VV/RTC Monsoon vs Dry,2024 (PC RTC),90 m dB Composite,N/A (Not Present - Non-overlapping GEE tiles; JRC GSW 30m used as open alternative)
+JRC Global Surface Water v1.4,1984-2021,30 m Occurrence/Seasonality,Active (JRC GSW v1.4 30m Arunachal)
+Sentinel-2 NDWI & D'Ering WLS (GatiShakti),2020-2026 + MoEFCC,30 m + WLS GPKG,"Active (GatiShakti WLS + S2 NDWI; 11,369 ha sandbar)"
+GEM Global Active Faults,2020+,"16,195 LineStrings",Active (Local GeoJSON)
+USGS ComCat M4.5+ Earthquakes,1900-2026,367 events CSV,Active (Local CSV)
+HMA Glacial Lakes & HMAGLOFDB v4.0,2016-2024 / v4.0,Shapefiles + CSV,Active (Local)
+IMD Gridded Daily Rainfall,2020-2025 (6 yr),0.25 deg NetCDF,Active (Empirical Peaks)
+NASA SWOT RiverSP (Hydrocron),2023-2026,Hydrocron CSV,Active (297 valid obs / 9 reaches)

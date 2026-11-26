@@ -1,0 +1,48 @@
+{
+  "seismic_and_faults": {
+    "faults_present": true,
+    "usgs_present": true,
+    "fault_km_frl280m_buf0km": 0.0,
+    "fault_km_frl280m_buf10km": 0.0,
+    "fault_km_frl280m_buf25km": 0.0,
+    "fault_km_frl300m_buf0km": 0.0,
+    "fault_km_frl300m_buf10km": 0.0,
+    "fault_km_frl300m_buf25km": 0.0,
+    "usgs_m45_within_50km": 15,
+    "usgs_shallow_lt35km_within_50km": 13,
+    "usgs_m60_plus_within_50km": 1,
+    "usgs_max_mag_within_50km": 6.14,
+    "usgs_m45_within_100km": 72,
+    "usgs_shallow_lt35km_within_100km": 65,
+    "usgs_m60_plus_within_100km": 7,
+    "usgs_max_mag_within_100km": 6.35
+  },
+  "glacial_lakes_and_glofs": {
+    "gl_2022_2024_count": 7694,
+    "gl_2022_2024_area_km2": 504.98,
+    "gl_2022_2024_max_lake_km2": 9.453,
+    "gl_2022_2024_lakes_gt_0_1km2": 904,
+    "gl_2016_2017_count": 5721,
+    "gl_2016_2017_area_km2": 376.98,
+    "gl_2016_2017_max_lake_km2": 9.478,
+    "gl_2016_2017_lakes_gt_0_1km2": 624,
+    "gl_expansion_2016_2024_count": 1973,
+    "gl_expansion_2016_2024_km2": 128.0,
+    "gl_expansion_2016_2024_pct": 33.95,
+    "glof_events_upstream_gelling": 94,
+    "glof_unique_lakes": 32,
+    "glof_year_min": 1931,
+    "glof_year_max": 2025,
+    "glof_total_recorded_lives": 427
+  },
+  "resettlement_suitability": {
+    "upper_siang_district_ha": 670219.2,
+    "suitable_all_pixels_ha": 733.5,
+    "contiguous_10ha_blocks_count": 6,
+    "available_arable_ge_10ha_ha": 301.32,
+    "submerged_cropland_280m_ha": 405.83,
+    "submerged_cropland_300m_ha": 416.9,
+    "replacement_ratio_vs_280m": 0.74,
+    "replacement_ratio_vs_300m": 0.72
+  }
+}

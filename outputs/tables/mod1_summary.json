@@ -1,0 +1,38 @@
+{
+  "pour_point_lon": 95.1,
+  "pour_point_lat": 28.496,
+  "riverbed_z0_m": 244.19,
+  "inflow_bcm_yr": 115.27,
+  "dem_validation": {
+    "aw3d30_present": true,
+    "gedtm30_present": true,
+    "cop30_vs_aw3d30_rmse_m": 106.988,
+    "cop30_vs_aw3d30_mae_m": 16.372,
+    "canopy_bias_cop30_minus_gedtm30_mean_m": 12.147364616394043,
+    "canopy_bias_valley_floor_p90_m": 21.1390323638916
+  },
+  "cop30_280m": {
+    "dem_source": "COP30",
+    "sensitivity": "baseline",
+    "dam_height_m": 280,
+    "riverbed_z0_m": 244.19,
+    "frl_m_asl": 524.19,
+    "surface_area_ha": 14649.75,
+    "surface_area_km2": 146.498,
+    "total_volume_bcm": 15.1647,
+    "active_top20m_bcm": 2.7771,
+    "dead_below_top20m_bcm": 12.3876
+  },
+  "cop30_300m": {
+    "dem_source": "COP30",
+    "sensitivity": "baseline",
+    "dam_height_m": 300,
+    "riverbed_z0_m": 244.19,
+    "frl_m_asl": 544.19,
+    "surface_area_ha": 16218.18,
+    "surface_area_km2": 162.182,
+    "total_volume_bcm": 18.2587,
+    "active_top20m_bcm": 3.0941,
+    "dead_below_top20m_bcm": 15.1647
+  }
+}

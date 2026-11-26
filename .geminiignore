@@ -1,0 +1,7 @@
+_archive_zips/
+data_active/
+*.tif
+*.nc
+*.zip
+*.gpkg
+*.gdb
