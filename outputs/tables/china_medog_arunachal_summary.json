@@ -1,0 +1,385 @@
+{
+  "river_network": {
+    "chain_segments": 389,
+    "chain_length_km": 638.5,
+    "medog_to_gelling_river_km": 48.0,
+    "gelling_to_sump_river_km": 143.8,
+    "sump_to_pasighat_river_km": 100.8,
+    "mainling_dis_cms": 1180.9,
+    "gelling_dis_cms": 2879.0,
+    "gelling_bcm_yr": 90.85,
+    "sump_dis_cms": 3631.4,
+    "sump_bcm_yr": 115.27,
+    "pasighat_dis_cms": 5016.2,
+    "pasighat_bcm_yr": 158.3,
+    "indian_gain_gelling_to_pasighat_cms": 2137.2,
+    "indian_gain_gelling_to_pasighat_bcm": 67.45,
+    "indian_area_gain_km2": 14514.8,
+    "tibet_share_of_sump_flow_pct": 78.8,
+    "tibet_share_of_pasighat_flow_pct": 57.4,
+    "indian_share_of_pasighat_flow_pct": 42.6,
+    "indian_share_of_pasighat_area_pct": 5.7,
+    "sword_info": {
+      "present": true,
+      "reaches_in_siang_corridor": 170,
+      "max_lat_covered": 29.825
+    },
+    "swot_clean_reaches": 3,
+    "swot_total_reaches": 9
+  },
+  "modeling": {
+    "lean_scenarios": [
+      {
+        "scenario": "Lean-Season Withholding -0% at Gelling (Parametric)",
+        "gelling_cut_pct": 0,
+        "gelling_flow_cms": 806.1,
+        "sump_inflow_cms": 1022.8,
+        "sump_drop_pct": 0.0,
+        "pasighat_flow_cms": 1404.5,
+        "pasighat_drop_pct": 0.0
+      },
+      {
+        "scenario": "Lean-Season Withholding -15% at Gelling (Parametric)",
+        "gelling_cut_pct": 15,
+        "gelling_flow_cms": 685.2,
+        "sump_inflow_cms": 901.8,
+        "sump_drop_pct": 11.8,
+        "pasighat_flow_cms": 1283.6,
+        "pasighat_drop_pct": 8.6
+      },
+      {
+        "scenario": "Lean-Season Withholding -30% at Gelling (Parametric)",
+        "gelling_cut_pct": 30,
+        "gelling_flow_cms": 564.3,
+        "sump_inflow_cms": 780.9,
+        "sump_drop_pct": 23.6,
+        "pasighat_flow_cms": 1162.7,
+        "pasighat_drop_pct": 17.2
+      },
+      {
+        "scenario": "Lean-Season Withholding -50% at Gelling (Parametric)",
+        "gelling_cut_pct": 50,
+        "gelling_flow_cms": 403.1,
+        "sump_inflow_cms": 619.7,
+        "sump_drop_pct": 39.4,
+        "pasighat_flow_cms": 1001.5,
+        "pasighat_drop_pct": 28.7
+      }
+    ],
+    "surge_scenarios": [
+      {
+        "scenario": "+20% Peaking Surge",
+        "surge_above_gelling_mean_pct": 20,
+        "added_discharge_cms": 575.8,
+        "added_volume_bcm_per_day": 0.05,
+        "days_absorbed_300m_yr0_empty": 62.2,
+        "days_absorbed_300m_yr50_empty": 33.1,
+        "days_absorbed_280m_yr0_empty": 55.8,
+        "days_absorbed_280m_yr50_empty": 25.2,
+        "days_absorbed_if_full_pool": 0.0
+      },
+      {
+        "scenario": "+40% Monsoon Release",
+        "surge_above_gelling_mean_pct": 40,
+        "added_discharge_cms": 1151.6,
+        "added_volume_bcm_per_day": 0.099,
+        "days_absorbed_300m_yr0_empty": 31.1,
+        "days_absorbed_300m_yr50_empty": 16.5,
+        "days_absorbed_280m_yr0_empty": 27.9,
+        "days_absorbed_280m_yr50_empty": 12.6,
+        "days_absorbed_if_full_pool": 0.0
+      },
+      {
+        "scenario": "+75% Emergency Drawdown",
+        "surge_above_gelling_mean_pct": 75,
+        "added_discharge_cms": 2159.2,
+        "added_volume_bcm_per_day": 0.187,
+        "days_absorbed_300m_yr0_empty": 16.6,
+        "days_absorbed_300m_yr50_empty": 8.8,
+        "days_absorbed_280m_yr0_empty": 14.9,
+        "days_absorbed_280m_yr50_empty": 6.7,
+        "days_absorbed_if_full_pool": 0.0
+      }
+    ],
+    "sediment_regimes": [
+      {
+        "regime": "Baseline (No Upstream Trap, 230 Mt/yr)",
+        "dam_height_m": 280,
+        "sediment_load_mt_yr": 230.0,
+        "yr0_total_bcm": 15.16,
+        "yr50_remaining_bcm": 6.68,
+        "yr50_storage_lost_pct": 55.9,
+        "downstream_geomorph_note": "Existing SUMP audit baseline"
+      },
+      {
+        "regime": "Baseline (No Upstream Trap, 230 Mt/yr)",
+        "dam_height_m": 300,
+        "sediment_load_mt_yr": 230.0,
+        "yr0_total_bcm": 18.26,
+        "yr50_remaining_bcm": 9.62,
+        "yr50_storage_lost_pct": 47.3,
+        "downstream_geomorph_note": "Existing SUMP audit baseline"
+      },
+      {
+        "regime": "Moderate Upstream Trap (-35% -> 149.5 Mt/yr, Hungry Water)",
+        "dam_height_m": 280,
+        "sediment_load_mt_yr": 149.5,
+        "yr0_total_bcm": 15.16,
+        "yr50_remaining_bcm": 9.59,
+        "yr50_storage_lost_pct": 36.8,
+        "downstream_geomorph_note": "Slower SUMP siltation; channel incision & D'Ering sandbar starvation"
+      },
+      {
+        "regime": "Moderate Upstream Trap (-35% -> 149.5 Mt/yr, Hungry Water)",
+        "dam_height_m": 300,
+        "sediment_load_mt_yr": 149.5,
+        "yr0_total_bcm": 18.26,
+        "yr50_remaining_bcm": 12.61,
+        "yr50_storage_lost_pct": 31.0,
+        "downstream_geomorph_note": "Slower SUMP siltation; channel incision & D'Ering sandbar starvation"
+      },
+      {
+        "regime": "High Upstream Trap (-60% -> 92.0 Mt/yr, Severe Hungry Water)",
+        "dam_height_m": 280,
+        "sediment_load_mt_yr": 92.0,
+        "yr0_total_bcm": 15.16,
+        "yr50_remaining_bcm": 11.71,
+        "yr50_storage_lost_pct": 22.8,
+        "downstream_geomorph_note": "Severe downstream bed scouring below Gelling & Pasighat"
+      },
+      {
+        "regime": "High Upstream Trap (-60% -> 92.0 Mt/yr, Severe Hungry Water)",
+        "dam_height_m": 300,
+        "sediment_load_mt_yr": 92.0,
+        "yr0_total_bcm": 18.26,
+        "yr50_remaining_bcm": 14.77,
+        "yr50_storage_lost_pct": 19.1,
+        "downstream_geomorph_note": "Severe downstream bed scouring below Gelling & Pasighat"
+      },
+      {
+        "regime": "Episodic Flushing / Landslide Pulse (+50% -> 345.0 Mt/yr)",
+        "dam_height_m": 280,
+        "sediment_load_mt_yr": 345.0,
+        "yr0_total_bcm": 15.16,
+        "yr50_remaining_bcm": 2.83,
+        "yr50_storage_lost_pct": 81.4,
+        "downstream_geomorph_note": "Transient high turbidity, turbine abrasion, rapid reservoir siltation"
+      },
+      {
+        "regime": "Episodic Flushing / Landslide Pulse (+50% -> 345.0 Mt/yr)",
+        "dam_height_m": 300,
+        "sediment_load_mt_yr": 345.0,
+        "yr0_total_bcm": 18.26,
+        "yr50_remaining_bcm": 5.51,
+        "yr50_storage_lost_pct": 69.8,
+        "downstream_geomorph_note": "Transient high turbidity, turbine abrasion, rapid reservoir siltation"
+      }
+    ],
+    "imd_siang": {
+      "years_count": 6,
+      "years_range": "2020-2025",
+      "gev_fitted": false,
+      "empirical_1day_mean_mm": 70.0,
+      "empirical_1day_max_mm": 94.4,
+      "empirical_3day_mean_mm": 160.4,
+      "empirical_3day_max_mm": 238.6,
+      "grid_peak_1day_max_mm": 236.8
+    },
+    "geohazards": {
+      "fault_km_within_25km_medog_sump": 0.0,
+      "fault_km_within_50km_medog_sump": 110.88,
+      "usgs_m45_within_100km_medog": 94,
+      "usgs_m60_within_100km_medog": 5,
+      "usgs_max_mag_within_100km_medog": 6.4,
+      "usgs_m45_within_50km_corridor": 70,
+      "usgs_m45_within_100km_sump": 72,
+      "usgs_m60_within_100km_sump": 7,
+      "gl_total_upstream_gelling_count": 7694,
+      "gl_total_upstream_gelling_km2": 504.98,
+      "gl_expansion_2016_2024_pct": 33.95,
+      "gl_lower_yarlung_count": 2260,
+      "gl_lower_yarlung_km2": 163.03,
+      "glof_total_upstream_gelling": 94,
+      "glof_lower_yarlung": 21
+    },
+    "breach_waves": [
+      {
+        "event_type": "Severe HMA GLOF (Lower Yarlung)",
+        "volume_mcm": 50.0,
+        "volume_bcm": 0.05,
+        "pct_of_300m_top20m": 1.62
+      },
+      {
+        "event_type": "Large Landslide-Dam Breach (cf. 2017/2018 Sedongpu-class)",
+        "volume_mcm": 300.0,
+        "volume_bcm": 0.3,
+        "pct_of_300m_top20m": 9.7
+      },
+      {
+        "event_type": "Extreme Upstream Cascade Failure (Parametric 1.5 BCM)",
+        "volume_mcm": 1500.0,
+        "volume_bcm": 1.5,
+        "pct_of_300m_top20m": 48.48
+      }
+    ],
+    "sump_cushions": {
+      "280m_yr0_bcm": 2.78,
+      "280m_yr50_bcm": 1.25,
+      "300m_yr0_bcm": 3.09,
+      "300m_yr50_bcm": 1.65
+    }
+  },
+  "corridor_totals": {
+    "siang_basin_area_km2": 16558.5,
+    "siang_hand_5m_km2": 556.55,
+    "siang_hand_10m_km2": 807.79,
+    "siang_wp_5m": 39802,
+    "siang_wp_10m": 66310,
+    "siang_soi_5m": 28374,
+    "siang_bld_5m": 24497,
+    "siang_bld_10m": 40975,
+    "siang_wc_crop_5m_ha": 6101.7,
+    "siang_wc_crop_10m_ha": 11266.3,
+    "siang_jrc_water_km2": 250.25,
+    "dering_area_ha": 20231.8,
+    "dering_sandbar_ha": 11369.4,
+    "dering_dry_channel_ha": 2452.1,
+    "gridsfm_sump_wet_max_load_pct": 349.2
+  },
+  "district_hand_exposure": [
+    {
+      "district": "Upper Siang",
+      "siang_basin_area_km2": 6695.9,
+      "hand_le_5m_km2": 125.49,
+      "hand_le_10m_km2": 138.14,
+      "worldpop_2026_in_basin": 39551.0,
+      "worldpop_hand_le_5m": 916.0,
+      "worldpop_hand_le_10m": 1098.0,
+      "soi_2011_pop_in_basin": 35320.0
+    },
+    {
+      "district": "Siang",
+      "siang_basin_area_km2": 3390.9,
+      "hand_le_5m_km2": 81.25,
+      "hand_le_10m_km2": 96.65,
+      "worldpop_2026_in_basin": 59310.0,
+      "worldpop_hand_le_5m": 5994.0,
+      "worldpop_hand_le_10m": 9628.0,
+      "soi_2011_pop_in_basin": 37934.0
+    },
+    {
+      "district": "East Siang",
+      "siang_basin_area_km2": 1567.8,
+      "hand_le_5m_km2": 217.04,
+      "hand_le_10m_km2": 399.82,
+      "worldpop_2026_in_basin": 154974.0,
+      "worldpop_hand_le_5m": 17328.0,
+      "worldpop_hand_le_10m": 33307.0,
+      "soi_2011_pop_in_basin": 69881.0
+    },
+    {
+      "district": "Lower Siang",
+      "siang_basin_area_km2": 401.8,
+      "hand_le_5m_km2": 15.2,
+      "hand_le_10m_km2": 19.58,
+      "worldpop_2026_in_basin": 7316.0,
+      "worldpop_hand_le_5m": 652.0,
+      "worldpop_hand_le_10m": 1075.0,
+      "soi_2011_pop_in_basin": 7153.0
+    },
+    {
+      "district": "Shi Yomi",
+      "siang_basin_area_km2": 2606.3,
+      "hand_le_5m_km2": 55.94,
+      "hand_le_10m_km2": 62.71,
+      "worldpop_2026_in_basin": 17066.0,
+      "worldpop_hand_le_5m": 4269.0,
+      "worldpop_hand_le_10m": 4783.0,
+      "soi_2011_pop_in_basin": 13310.0
+    }
+  ],
+  "swot_reaches": [
+    {
+      "file": "swot_dam_axis_corridor_45291000301_D.csv",
+      "n_total": 109,
+      "n_valid": 0,
+      "wse_median_m": "N/A",
+      "wse_range_m": "N/A",
+      "width_median_m": "N/A",
+      "phase_consistent": false
+    },
+    {
+      "file": "swot_dering_confluence_45291001541_D.csv",
+      "n_total": 96,
+      "n_valid": 31,
+      "wse_median_m": 647.71,
+      "wse_range_m": 215.98,
+      "width_median_m": 16.8,
+      "phase_consistent": false
+    },
+    {
+      "file": "swot_gelling_upper_45291000631_2.0.csv",
+      "n_total": 59,
+      "n_valid": 28,
+      "wse_median_m": 427.08,
+      "wse_range_m": 11.69,
+      "width_median_m": 275.1,
+      "phase_consistent": true
+    },
+    {
+      "file": "swot_gelling_upper_45291000641_2.0.csv",
+      "n_total": 59,
+      "n_valid": 0,
+      "wse_median_m": "N/A",
+      "wse_range_m": "N/A",
+      "width_median_m": "N/A",
+      "phase_consistent": false
+    },
+    {
+      "file": "swot_gelling_upper_45291000651_D.csv",
+      "n_total": 136,
+      "n_valid": 94,
+      "wse_median_m": 2158.35,
+      "wse_range_m": 530.71,
+      "width_median_m": 747.4,
+      "phase_consistent": false
+    },
+    {
+      "file": "swot_gelling_upper_45291000661_2.0.csv",
+      "n_total": 59,
+      "n_valid": 53,
+      "wse_median_m": 1295.69,
+      "wse_range_m": 12209.81,
+      "width_median_m": 15.2,
+      "phase_consistent": false
+    },
+    {
+      "file": "swot_gelling_upper_45291000671_D.csv",
+      "n_total": 96,
+      "n_valid": 41,
+      "wse_median_m": 504.09,
+      "wse_range_m": 13.96,
+      "width_median_m": 68.2,
+      "phase_consistent": true
+    },
+    {
+      "file": "swot_pasighat_outflow_45291000041_2.0.csv",
+      "n_total": 118,
+      "n_valid": 117,
+      "wse_median_m": 144.81,
+      "wse_range_m": 8.63,
+      "width_median_m": 1598.8,
+      "phase_consistent": true
+    },
+    {
+      "file": "swot_yingkiong_reservoir_45291000321_D.csv",
+      "n_total": 146,
+      "n_valid": 23,
+      "wse_median_m": 792.89,
+      "wse_range_m": 870.89,
+      "width_median_m": 6155.1,
+      "phase_consistent": false
+    }
+  ],
+  "lower_bound_note": "Note: Remote biophysical totals represent a conservative lower-bound floor and exclude unmapped customary jhum shifting cultivation, Ayung community fisheries, Mithun free-range grazing commons, and sacred epum groves."
+}
