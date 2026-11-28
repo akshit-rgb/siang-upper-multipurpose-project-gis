@@ -39,7 +39,9 @@ plt.rcParams.update({
 
 def compute_multidirectional_hillshade(dem: np.ndarray, cellsize: float = 30.0) -> np.ndarray:
     """Compute MDOW-style multi-directional grayscale hillshade from DEM."""
-    z = np.where(np.isfinite(dem), dem, np.nanmedian(dem))
+    valid_vals = dem[np.isfinite(dem)]
+    fill_val = float(np.nanmedian(valid_vals)) if len(valid_vals) > 0 else 0.0
+    z = np.where(np.isfinite(dem), dem, fill_val)
     dz_dy, dz_dx = np.gradient(z, cellsize, cellsize)
     slope = np.arctan(np.hypot(dz_dx, dz_dy))
     aspect = np.arctan2(-dz_dx, dz_dy)
