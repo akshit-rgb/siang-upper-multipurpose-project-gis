@@ -113,8 +113,6 @@ def sum_worldpop_native_4326(worldpop_path: Path, poly_utm: gpd.GeoDataFrame) ->
 
 def tabulate_worldcover_ha(wc_path: Path, poly_utm: gpd.GeoDataFrame) -> dict[str, float]:
     """Reproject polygon to WorldCover CRS, clip, and compute hectares per class in EPSG:32646."""
-    poly_wc = poly_utm.to_crs(rasterio.open(wc_path).crs)
-    geoms = [g for g in poly_wc.geometry if g is not None and not g.is_empty]
     res_out = {
         "cropland_ha": 0.0,
         "forest_ha": 0.0,
@@ -123,19 +121,20 @@ def tabulate_worldcover_ha(wc_path: Path, poly_utm: gpd.GeoDataFrame) -> dict[st
         "water_wetland_ha": 0.0,
         "bare_snow_ha": 0.0,
     }
-    if not geoms:
+    if poly_utm is None or len(poly_utm) == 0:
         return res_out
 
     with rasterio.open(wc_path) as src:
+        poly_wc = poly_utm.to_crs(src.crs)
+        geoms = [g for g in poly_wc.geometry if g is not None and not g.is_empty]
+        if not geoms:
+            return res_out
         try:
             arr_masked, out_trans = rio_mask(src, geoms, crop=True, filled=True, nodata=0)
         except ValueError:
             return res_out
         arr = arr_masked[0]
         # Reproject clipped categorical grid to EPSG:32646 10m for exact metric hectares
-        utm_arr = np.zeros(arr.shape, dtype=np.uint8)
-        from rasterio.warp import calculate_default_transform
-
         dst_trans, dst_w, dst_h = calculate_default_transform(
             src.crs, sc.CRS_SIANG, arr.shape[1], arr.shape[0],
             *rasterio.transform.array_bounds(arr.shape[0], arr.shape[1], out_trans),
@@ -205,13 +204,16 @@ def main() -> None:
 
     # Pre-compute Upper Siang total VIIRS radiance if VIIRS NTL raster is available
     us_viirs_total = None
-    if viirs_path is not None:
+    if viirs_path is not None and us_dist_geom is not None and not us_dist_geom.is_empty:
         with rasterio.open(viirs_path) as vsrc:
             us_gdf_v = gpd.GeoDataFrame(geometry=[us_dist_geom], crs=sc.CRS_SIANG).to_crs(vsrc.crs)
-            varr, _ = rio_mask(vsrc, list(us_gdf_v.geometry), crop=True, filled=False)
-            vdata = varr[0].astype(np.float64)
-            vmask = (~np.ma.getmaskarray(varr[0])) & np.isfinite(vdata) & (vdata > 0)
-            us_viirs_total = float(np.sum(vdata[vmask]))
+            try:
+                varr, _ = rio_mask(vsrc, list(us_gdf_v.geometry), crop=True, filled=False)
+                vdata = varr[0].astype(np.float64)
+                vmask = (~np.ma.getmaskarray(varr[0])) & np.isfinite(vdata) & (vdata > 0)
+                us_viirs_total = float(np.sum(vdata[vmask]))
+            except ValueError:
+                us_viirs_total = None
 
     google_bld = None
     if google_bld_path is not None:
@@ -242,7 +244,10 @@ def main() -> None:
 
     for scen_name, group_name, poly_gdf in scenarios:
         poly_gdf = poly_gdf.copy()
-        poly_union = unary_union(poly_gdf.geometry)
+        geoms_valid = [g for g in poly_gdf.geometry if g is not None and not g.is_empty]
+        if not geoms_valid:
+            continue
+        poly_union = unary_union(geoms_valid)
         area_ha = float(poly_union.area / 10_000.0) if poly_union else 0.0
 
         # 1. WorldPop 2026 (EPSG:4326 native)
@@ -345,10 +350,13 @@ def main() -> None:
         if viirs_path is not None and us_viirs_total and us_viirs_total > 0:
             with rasterio.open(viirs_path) as vsrc:
                 p_v = poly_gdf.to_crs(vsrc.crs)
-                va, _ = rio_mask(vsrc, [g for g in p_v.geometry if g is not None], crop=True, filled=False)
-                vd = va[0].astype(np.float64)
-                vm = (~np.ma.getmaskarray(va[0])) & np.isfinite(vd) & (vd > 0)
-                viirs_pct: object = round(100.0 * float(np.sum(vd[vm])) / us_viirs_total, 2)
+                try:
+                    va, _ = rio_mask(vsrc, [g for g in p_v.geometry if g is not None and not g.is_empty], crop=True, filled=False)
+                    vd = va[0].astype(np.float64)
+                    vm = (~np.ma.getmaskarray(va[0])) & np.isfinite(vd) & (vd > 0)
+                    viirs_pct: object = round(100.0 * float(np.sum(vd[vm])) / us_viirs_total, 2)
+                except ValueError:
+                    viirs_pct = "N/A (Not Present)"
         else:
             viirs_pct = "N/A (Not Present)"
 

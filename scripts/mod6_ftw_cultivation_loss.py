@@ -140,6 +140,8 @@ def main() -> None:
 
     wc_ar_path = sc.find_first(["*worldcover*arunachal*.tif", "*worldcover*.tif"], [sc.AGRICULTURAL_DIR, sc.DEM_LC_DIR])
     wc_us_path = sc.find_first(["*worldcover*upper_siang*.tif", "*worldcover*arunachal*.tif"], [sc.AGRICULTURAL_DIR, sc.DEM_LC_DIR])
+    if wc_ar_path is None or wc_us_path is None:
+        raise FileNotFoundError("ESA WorldCover GeoTIFF missing in data_active/agricultural_data or dem_and_landcover.")
     dw_path = sc.find_dynamic_world()
 
     us_wc = tabulate_wc_ha(wc_ar_path, us_dist_utm)

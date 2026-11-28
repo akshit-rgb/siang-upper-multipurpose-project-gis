@@ -283,41 +283,7 @@ def solve_dc_opf(
     if feasible and len(br_df) > 2:
         # Drop Siliguri corridor link #17 (Bongaigaon-Alipurduar)
         br_n1 = br_df.drop(index=17).reset_index(drop=True)
-        n1_res = linprog(
-            c,
-            A_ub=np.vstack([
-                np.array([
-                    np.eye(1, n_g + n_b, n_g + int(r["u"]))[0] * (base_mva / r["x_pu"])
-                    - np.eye(1, n_g + n_b, n_g + int(r["v"]))[0] * (base_mva / r["x_pu"])
-                    for _, r in br_n1.iterrows()
-                ]),
-                -np.array([
-                    np.eye(1, n_g + n_b, n_g + int(r["u"]))[0] * (base_mva / r["x_pu"])
-                    - np.eye(1, n_g + n_b, n_g + int(r["v"]))[0] * (base_mva / r["x_pu"])
-                    for _, r in br_n1.iterrows()
-                ]),
-            ]),
-            b_ub=np.concatenate([
-                br_n1["rate_a_MW"].values + (corridor_upgrade_mw * 0.5 if corridor_upgrade_mw > 0 else 0),
-                br_n1["rate_a_MW"].values + (corridor_upgrade_mw * 0.5 if corridor_upgrade_mw > 0 else 0),
-            ]),
-            A_eq=np.vstack([
-                # rebuild A_eq for br_n1
-                *(
-                    [
-                        (lambda bi_target: [
-                            (1.0 if (idx < n_g and gen_buses[idx] == bi_target) else 0.0)
-                            for idx in range(n_g)
-                        ])(bi_t)
-                        for bi_t in range(n_b)
-                    ]
-                )
-            ]) if False else None,
-            method="highs",
-        ) if False else None
-        # Compute N-1 cleanly via helper
-        n1_check = _check_n1(bus_df, br_n1, gen_caps_mw, export_sink_mw, corridor_upgrade_mw)
-        n1_feasible = n1_check
+        n1_feasible = _check_n1(bus_df, br_n1, gen_caps_mw, export_sink_mw, corridor_upgrade_mw)
 
     return {
         "strict_thermal_feasible": feasible and (max_load_pct <= 100.0),

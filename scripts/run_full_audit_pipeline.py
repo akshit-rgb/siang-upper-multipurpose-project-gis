@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PY = r"C:\Users\akshi\AppData\Local\Programs\Python\Python313\python.exe"
+PY = sys.executable
 SCRIPTS = Path(__file__).resolve().parent
 SCRATCH_MERGE = Path(
     r"C:\Users\akshi\.gemini\antigravity-cli\brain\e9968cdf-32aa-4758-aa58-c28d898c337d\scratch\merge_local_ov2026_into_ar.py"
@@ -20,11 +20,15 @@ STEPS = [
     ("Module 5: Maps, Charts & Summary Tables", SCRIPTS / "mod5_maps_charts_latex.py"),
     ("Module 6: FTW 2024 & Cultivation Loss", SCRIPTS / "mod6_ftw_cultivation_loss.py"),
     ("Module 7: GridSFM NER & SUMP Analysis", SCRIPTS / "gridsfm_ner_sump_analysis.py"),
+    ("Module 9: Medog-SUMP Potential & Hazards", SCRIPTS / "mod9_medog_sump_potential_hazards_gis.py"),
     ("Export Separate LaTeX Tables", SCRIPTS / "export_latex_tables.py"),
     ("Render Separate LaTeX Tables to 300-DPI PNG", SCRIPTS / "render_latex_to_png.py"),
 ]
 
 for label, script in STEPS:
+    if not script.exists():
+        print(f"[SKIP] {label}: optional script not found ({script.name})", flush=True)
+        continue
     print(f"\n==================== {label} ====================", flush=True)
     res = subprocess.run([PY, "-u", str(script)], check=False)
     if res.returncode != 0:

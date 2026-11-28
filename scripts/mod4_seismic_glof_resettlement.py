@@ -234,6 +234,8 @@ def run_resettlement_suitability(frl_280: gpd.GeoDataFrame, frl_300: gpd.GeoData
 
     # Align ESA WorldCover onto Upper Siang 30 m grid
     wc_path = sc.find_first(["*worldcover*arunachal*.tif", "*worldcover*upper_siang*.tif", "*worldcover*.tif"])
+    if wc_path is None:
+        raise FileNotFoundError("ESA WorldCover GeoTIFF not found in data_active/agricultural_data.")
     wc_utm = np.zeros(shape_hw, dtype=np.uint8)
     with rasterio.open(wc_path) as wsrc:
         reproject(
@@ -308,9 +310,11 @@ def run_resettlement_suitability(frl_280: gpd.GeoDataFrame, frl_300: gpd.GeoData
         r280 = edf[edf["scenario"] == "Mega-Dam 280 m (COP30)"]
         r300 = edf[edf["scenario"] == "Mega-Dam 300 m (COP30)"]
         if len(r280) > 0:
-            sub_crop_280 = float(r280.iloc[0]["worldcover_cropland_ha"])
+            val280 = pd.to_numeric(r280.iloc[0]["worldcover_cropland_ha"], errors="coerce")
+            sub_crop_280 = float(val280) if pd.notna(val280) else np.nan
         if len(r300) > 0:
-            sub_crop_300 = float(r300.iloc[0]["worldcover_cropland_ha"])
+            val300 = pd.to_numeric(r300.iloc[0]["worldcover_cropland_ha"], errors="coerce")
+            sub_crop_300 = float(val300) if pd.notna(val300) else np.nan
 
     ratio_280 = (avail_10ha_blocks / sub_crop_280) if (np.isfinite(sub_crop_280) and sub_crop_280 > 0) else None
     ratio_300 = (avail_10ha_blocks / sub_crop_300) if (np.isfinite(sub_crop_300) and sub_crop_300 > 0) else None

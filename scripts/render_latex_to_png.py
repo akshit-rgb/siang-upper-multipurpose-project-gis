@@ -64,6 +64,10 @@ def render_tex_table_to_png(tex_path: Path, table_num: int, dpi: int = 300) -> P
         "\\end{document}\n"
     )
 
+    if not Path(PDFLATEX).exists() and not shutil.which("pdflatex"):
+        raise FileNotFoundError("pdflatex executable not found on PATH or default MiKTeX path.")
+    if not shutil.which("pdftoppm"):
+        raise FileNotFoundError("pdftoppm executable not found on PATH.")
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         wrap_tex = tmp / "render.tex"

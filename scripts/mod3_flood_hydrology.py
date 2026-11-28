@@ -399,7 +399,8 @@ def main() -> None:
     flood_10m = valid_hand & (hand <= 10.0)
 
     vb["village_area_m2"] = vb.geometry.area
-    vb["total_popu_num"] = pd.to_numeric(vb["total_popu"], errors="coerce").fillna(0.0)
+    pop_col = "total_popu" if "total_popu" in vb.columns else ("tot_p" if "tot_p" in vb.columns else None)
+    vb["total_popu_num"] = pd.to_numeric(vb[pop_col], errors="coerce").fillna(0.0) if pop_col else 0.0
 
     def sum_soi_census_pop(target_gdf: gpd.GeoDataFrame) -> float:
         if len(target_gdf) == 0:
@@ -497,30 +498,34 @@ def main() -> None:
                 dering = m.to_crs(sc.CRS_STATE)
                 break
         if len(dering) > 0:
-            with rasterio.open(s2_ndwi_path) as s2src:
-                d_geom = dering.to_crs(s2src.crs)
-                ndwi_arr, ndwi_trans = rio_mask(s2src, list(d_geom.geometry), crop=True, filled=True, nodata=np.nan)
-                d_trans, dw, dh = calculate_default_transform(
-                    s2src.crs, sc.CRS_STATE, ndwi_arr.shape[2], ndwi_arr.shape[1],
-                    *rasterio.transform.array_bounds(ndwi_arr.shape[1], ndwi_arr.shape[2], ndwi_trans),
-                    resolution=(30.0, 30.0),
-                )
-                ndwi_utm = np.full((dh, dw), np.nan, dtype=np.float32)
-                reproject(
-                    source=ndwi_arr[0].astype(np.float32), destination=ndwi_utm,
-                    src_transform=ndwi_trans, src_crs=s2src.crs, src_nodata=np.nan,
-                    dst_transform=d_trans, dst_crs=sc.CRS_STATE, dst_nodata=np.nan,
-                    resampling=Resampling.bilinear,
-                )
-            valid_ndwi = np.isfinite(ndwi_utm)
-            sandbar_ha = float(np.sum(valid_ndwi & (ndwi_utm < 0.0) & (ndwi_utm > -0.35)) * 900.0 / 10_000.0)
-            water_ha = float(np.sum(valid_ndwi & (ndwi_utm >= 0.0)) * 900.0 / 10_000.0)
-            dering_stats = {
-                "present": True,
-                "sanctuary_area_ha": round(float(dering.geometry.area.sum() / 10_000.0), 1),
-                "exposed_chapori_sandbar_ha": round(sandbar_ha, 1),
-                "dry_water_channel_ha": round(water_ha, 1),
-            }
+            try:
+                with rasterio.open(s2_ndwi_path) as s2src:
+                    d_geom = dering.to_crs(s2src.crs)
+                    ndwi_arr, ndwi_trans = rio_mask(s2src, list(d_geom.geometry), crop=True, filled=True, nodata=np.nan)
+                    d_trans, dw, dh = calculate_default_transform(
+                        s2src.crs, sc.CRS_STATE, ndwi_arr.shape[2], ndwi_arr.shape[1],
+                        *rasterio.transform.array_bounds(ndwi_arr.shape[1], ndwi_arr.shape[2], ndwi_trans),
+                        resolution=(30.0, 30.0),
+                    )
+                    ndwi_utm = np.full((dh, dw), np.nan, dtype=np.float32)
+                    reproject(
+                        source=ndwi_arr[0].astype(np.float32), destination=ndwi_utm,
+                        src_transform=ndwi_trans, src_crs=s2src.crs, src_nodata=np.nan,
+                        dst_transform=d_trans, dst_crs=sc.CRS_STATE, dst_nodata=np.nan,
+                        resampling=Resampling.bilinear,
+                    )
+                valid_ndwi = np.isfinite(ndwi_utm)
+                if np.any(valid_ndwi):
+                    sandbar_ha = float(np.sum(valid_ndwi & (ndwi_utm < 0.0) & (ndwi_utm > -0.35)) * 900.0 / 10_000.0)
+                    water_ha = float(np.sum(valid_ndwi & (ndwi_utm >= 0.0)) * 900.0 / 10_000.0)
+                    dering_stats = {
+                        "present": True,
+                        "sanctuary_area_ha": round(float(dering.geometry.area.sum() / 10_000.0), 1),
+                        "exposed_chapori_sandbar_ha": round(sandbar_ha, 1),
+                        "dry_water_channel_ha": round(water_ha, 1),
+                    }
+            except ValueError:
+                dering_stats = {"present": False}
 
     # SWOT Version D CSV parsing (reach_q <= 1 and valid WSE fill-value guard)
     swot_obs_count = 0
