@@ -9,7 +9,7 @@
 [![Data Sources 22](https://img.shields.io/badge/Data%20Sources-22%20Open%20Datasets-0369A1)](DATA_SOURCES.md)
 [![Overture + Google Buildings](https://img.shields.io/badge/Buildings-319%2C707%20Corridor%20%7C%201.05M%20State-B45309)](outputs/tables/building_deduplication_summary.json)
 [![GridSFM DC-OPF](https://img.shields.io/badge/Grid-NER%2016--Bus%20DC--OPF-7C3AED)](outputs/tables/gridsfm_sump_orders_of_effect.md)
-[![AI Agent Index](https://img.shields.io/badge/AI%20Agents-llms.txt-111827)](llms.txt)
+[![Transboundary Audit](https://img.shields.io/badge/Transboundary-Medog%20vs%20SUMP-B91C1C)](outputs/tables/medog_sump_potential_hazards.md)
 
 [Executive Summary](#executive-summary) • [Data Sources & APIs](DATA_SOURCES.md) • [Visual Atlas](#visual-atlas) • [Analytical Figures](#analytical-figures) • [Pipeline](#pipeline-architecture) • [FAQ](#frequently-asked-questions) • [Reproduction](#reproducing-the-audit)
 
@@ -21,7 +21,7 @@
 
 This repository provides a transparent, reproducible geospatial and power-systems audit of the proposed **Siang Upper Multipurpose Project (SUMP)** (`11,000–11,200 MW`, `280–300 m` dam height at the Parong–Dite Dime–Ugeng pour point `28.496°N, 95.100°E`, riverbed elevation `Z₀ = 244.19 m a.s.l.`) in **Upper Siang, Arunachal Pradesh, India**, paired with a **state-wide 5-basin flood-risk screening** (`Lohit`, `Kameng`, `Subansiri`, `Siang`, `Dibang`).
 
-It benchmarks a single **Mega-Dam (`280 m` / `300 m` FRL)** against a **Modular Run-of-the-River (RoR) Cascade (`15–30 m` head)** and a **Distributed Hybrid (`3.5 GW RoR + 1.5 GW Solar + 1 GW PHS`)** across **22 open geospatial, hydrological, hazard, agricultural, and power-grid datasets** (full endpoints and provenance in **[DATA_SOURCES.md](DATA_SOURCES.md)**; machine-readable AI index in **[llms.txt](llms.txt)**).
+It benchmarks a single **Mega-Dam (`280 m` / `300 m` FRL)** against a **Modular Run-of-the-River (RoR) Cascade (`15–30 m` head)**, a **Distributed Hybrid (`3.5 GW RoR + 1.5 GW Solar + 1 GW PHS`)**, **High Raised Embankments & Bank-Side Turbines**, **Non-Structural Flood Management & Border SAR/Radar (`Gelling, Bishing, Tuting`)**, and **Community Consent (`FPIC / Kebang`)** alongside **China's upstream Medog / Yarlung Tsangpo hydropower complex (`~60 GW`, ~40–50 km north of Arunachal)** across **22 open geospatial, hydrological, hazard, agricultural, and power-grid datasets** (full endpoints and provenance in **[DATA_SOURCES.md](DATA_SOURCES.md)**).
 
 ---
 
@@ -82,6 +82,26 @@ All cartographic outputs are rendered at **300 DPI** with multi-directional hill
 #### Map 5 — FTW 2024 India & Multi-Epoch Cultivation Cover Loss (`WorldCover 2021` + `Dynamic World 2025–2026`)
 ![Map 5: FTW & Cultivation Loss](outputs/maps/map5_ftw_and_cultivation_loss.png)
 
+#### Map 5B — Transboundary Yarlung Tsangpo / Medog to Siang Corridor
+![Map 5B: Transboundary Siang Impact](outputs/maps/map5_transboundary_siang_impact.png)
+
+#### Map 10 — Medog–SUMP Surge/Drought Hazards, Gorge Limits & Border SAR Nodes
+![Map 10: Medog-SUMP Hazards & Solutions](outputs/maps/map10_medog_sump_surge_drought_solutions.png)
+
+</details>
+
+<details>
+<summary><strong>View Individual Solution Maps (<code>map_sol0</code>–<code>map_sol4</code>) &amp; China Dam Size-Tier Maps (<code>map_china_tier1</code>–<code>tier3</code>)</strong></summary>
+
+- **Solution 0 — SUMP Mega-Dam (`280–300 m`, `11 GW`, `~9.2 BCM`):** ![Solution 0](outputs/maps/map_sol0_sump_megadam.png)
+- **Solution 1 — Smaller / Modular RoR Cascade (44-project cumulative, muck & `<25 MW` EIA gaps):** ![Solution 1](outputs/maps/map_sol1_modular_ror_cascade.png)
+- **Solution 2 — High Raised Embankments & Bank-Side Turbines (`Pasighat–Geku–Tuting–Gelling` slope/fault limits):** ![Solution 2](outputs/maps/map_sol2_embankments_bank_turbines.png)
+- **Solution 3 — Non-Structural Flood Mgmt, Border SAR/Radar (`Gelling, Bishing, Tuting`) & TEIA Diplomacy:** ![Solution 3](outputs/maps/map_sol3_nonstructural_radar_diplomacy.png)
+- **Solution 4 — Community Consent (`FPIC / Kebang`) & Land-for-Land Resettlement (`>= 10 ha` blocks):** ![Solution 4](outputs/maps/map_sol4_fpic_kebang_resettlement.png)
+- **China Tier 1 — Phased / Partial Medog Cascade (`~20–30 GW`, `~3.0 BCM`):** ![China Tier 1](outputs/maps/map_china_tier1_phased_cascade.png)
+- **China Tier 2 — Baseline `~60 GW` Medog Complex (`Jul 2025`, `~5.5–7.0 BCM`):** ![China Tier 2](outputs/maps/map_china_tier2_baseline_medog.png)
+- **China Tier 3 — High-Surge (`~16.0 BCM`) & Compound Syntaxis GLOF/Landslide Stress (`Yigong 2000`, `Sedongpu '17–'21`):** ![China Tier 3](outputs/maps/map_china_tier3_high_surge_stress.png)
+
 </details>
 
 ---
@@ -106,6 +126,12 @@ All cartographic outputs are rendered at **300 DPI** with multi-directional hill
 #### Chart 4 — Cultivation Cover Loss & FTW 2024 Coverage Comparison
 ![Chart 4: Cultivation & FTW Loss](outputs/charts/chart4_cultivation_and_ftw_loss.png)
 
+#### Chart 6 — China Medog Complex & Potential Arunachal / Siang Impacts
+![Chart 6: China Medog Siang Impact](outputs/charts/chart6_china_medog_siang_impact.png)
+
+#### Chart 10 — Medog vs. SUMP: Water Bomb, Artificial Drought, Contested Shield & 5 Solutions
+![Chart 10: Potential vs Hazards & Solutions](outputs/charts/chart10_potential_vs_hazards_solutions.png)
+
 </details>
 
 ---
@@ -122,7 +148,8 @@ flowchart LR
     C1 & C2 & C3 & C4 --> C5["Mod 5: 300-DPI Maps & Charts<br/>mod5_maps_charts_latex.py"]
     C1 & C2 & C3 --> C6["Mod 6: FTW 2024 & Cropland<br/>mod6_ftw_cultivation_loss.py"]
     C1 & C2 & C4 & C6 --> C7["Mod 7: GridSFM NER DC-OPF<br/>gridsfm_ner_sump_analysis.py"]
-    C5 & C6 & C7 --> D["Outputs<br/>outputs/maps · outputs/charts · outputs/tables<br/>export_latex_tables.py · render_latex_to_png.py"]
+    C5 & C6 & C7 --> C9["Mod 9–10: Medog–SUMP Hazards & Tier Maps<br/>mod_china_medog_siang_impact.py<br/>mod9_medog_sump_potential_hazards_gis.py<br/>mod10_separate_solution_and_china_size_maps.py"]
+    C9 --> D["Outputs<br/>outputs/maps · outputs/charts · outputs/tables<br/>export_latex_tables.py · render_latex_to_png.py"]
 ```
 
 ---
@@ -169,6 +196,11 @@ flowchart LR
 - **1st-Order Overload:** `11,000 MW` wet-monsoon injection (`2.68x` NER peak) forces `12,400 MW` toward the Siliguri neck, producing **`349.2%` max corridor loading** across `9` overloaded branches and failing `N-1` contingency screening without dedicated multi-GW `±800 kV` HVDC links.
 - **2nd/3rd-Order Advantage of Modular/Hybrid:** A `4.4 GW` Modular RoR Cascade or `3.5 GW RoR + 1.5 GW Solar + 1.0 GW PHS` hybrid maintains **`100.0%` thermal & `N-1` feasibility** with staged `400 kV` reinforcement, offsets dry-winter lean hydro (`~28% PLF`), and avoids single-point `11 GW` seismic/GLOF outage concentration.
 
+### 7. Medog–SUMP Transboundary Hazards, Contested Shield & 5-Solution Matrix (`mod9_medog_sump_potential_hazards_gis.py`, `mod10_separate_solution_and_china_size_maps.py`)
+- **Upstream Unknowns (`Unverified / Not Publicly Disclosed`):** China's Medog complex (`Jul 2025` groundbreaking; `~60 GW`; `~¥1–1.2T` / `~$137–168B`; regulating storage estimates `~5.5–7.0 BCM`, media up to `~16.0 BCM`) has no publicly disclosed DPR, reservoir volume, rule curves, sediment flushing schedule, or real-time telemetry feed.
+- **Transboundary Flow & Dilution (`HydroRIVERS v10`):** Yarlung inflow at Gelling (`2,879.0 m³/s`, `90.85 BCM/yr`) accounts for **100%** at the border, dropping to **79.3%** at SUMP (`3,631.4 m³/s`), **57.9%** at Pasighat (`4,975.1 m³/s`), **34.2%** at Sadiya Confluence (`8,424.3 m³/s` after Dibang + Lohit), and **15.3%** at Guwahati/Pandu (`18,850.4 m³/s`). Consequently, `-50%` to `-75%` lean-season withholding cuts Upper Siang flow by **`-39.6%` to `-59.5%`** at SUMP and **`-28.9%` to `-43.4%`** at Pasighat (starving `D'Ering WLS`), while diluting downstream.
+- **Contested "Water Bomb" Shield & 5 Solutions:** SUMP's `2.78–3.09 BCM` top-20 m active cushion drops to **`0.0 days`** if kept full for `11 GW` generation and decays `46.8%–54.9%` by Year 50; a `50%` release from a `7.0 BCM` tier (`3.50 BCM`) or `16.0 BCM` breach (`16.00 BCM`) exceeds the active cushion (`113.1%–517.1%`). Full matrices across all 5 solution pathways—`(a)` SUMP Mega-Dam, `(b)` Modular RoR / Distributed (`44`-project `513.8 km` river + `1,630 lakh m³` muck + `<25 MW` EIA gap), `(c)` Embankments & Bank-Side Turbines (`59.2%` slopes `>25°` & `40.96 km` `GEM` faults `<=10 km` in `Geku–Gelling`), `(d)` Non-Structural + Border SAR (`Gelling, Bishing, Tuting`) & TEIA Diplomacy, and `(e)` `FPIC / Kebang` Consent—are documented in **[outputs/tables/medog_sump_potential_hazards.md](outputs/tables/medog_sump_potential_hazards.md)** and **[outputs/tables/separate_solutions_and_china_tiers.md](outputs/tables/separate_solutions_and_china_tiers.md)**.
+
 ---
 
 ## Strict CRS & Data Standards
@@ -198,7 +230,6 @@ Flood screening combines **HydroRIVERS v10**, **WhiteboxTools HAND**, **JRC Glob
 siang-upper-multipurpose-project-gis/
 ├── README.md                         # Overview, visual atlas, findings & FAQ
 ├── DATA_SOURCES.md                   # Complete 22-dataset provenance, APIs & endpoints
-├── llms.txt                          # Machine-readable AI agent index
 ├── CITATION.cff                      # Citation metadata (GitHub Cite widget)
 ├── codemeta.json                     # JSON-LD / Schema.org software & dataset metadata
 ├── .gitignore                        # Excludes ~5.7 GB raw rasters, GPKGs, ZIPs & external clones
@@ -216,13 +247,16 @@ siang-upper-multipurpose-project-gis/
 │   ├── mod5_maps_charts_latex.py     # 300-DPI Cartopy maps, charts & master tables
 │   ├── mod6_ftw_cultivation_loss.py  # FTW 2024 + WorldCover/Dynamic World cropland loss
 │   ├── gridsfm_ner_sump_analysis.py  # 16-bus NER DC-OPF & multi-order impact matrix
+│   ├── mod_china_medog_siang_impact.py # Transboundary Medog -> Siang baseline impact
+│   ├── mod9_medog_sump_potential_hazards_gis.py # Water Bomb / Drought, Contested Shield & 5 Solutions
+│   ├── mod10_separate_solution_and_china_size_maps.py # 8 separate Solution & China Tier maps
 │   ├── export_latex_tables.py        # Publication LaTeX table exporter (tab1–tab8)
 │   ├── render_latex_to_png.py        # LaTeX/table rendering to 300-DPI PNG
 │   ├── run_all_modules.py            # Sequential runner for Modules 1–5
 │   └── run_full_audit_pipeline.py    # End-to-end orchestrator
 └── outputs/
-    ├── maps/                         # map1–map5 (300-DPI PNGs)
-    ├── charts/                       # chart1–chart4 (300-DPI PNGs)
+    ├── maps/                         # map1–map10, map_sol0–sol4, map_china_tier1–tier3 (300 DPI)
+    ├── charts/                       # chart1–chart10 (300-DPI PNGs)
     └── tables/                       # CSVs, JSON summaries, .tex/.png tables & .md reports
 ```
 
@@ -251,6 +285,9 @@ python scripts/deduplicate_buildings.py
 python scripts/run_all_modules.py
 python scripts/mod6_ftw_cultivation_loss.py
 python scripts/gridsfm_ner_sump_analysis.py
+python scripts/mod_china_medog_siang_impact.py
+python scripts/mod9_medog_sump_potential_hazards_gis.py
+python scripts/mod10_separate_solution_and_china_size_maps.py
 python scripts/export_latex_tables.py
 python scripts/render_latex_to_png.py
 ```
@@ -262,5 +299,7 @@ python scripts/render_latex_to_png.py
 - **Data Sources & Endpoints:** [DATA_SOURCES.md](DATA_SOURCES.md)
 - **Master Policy Audit Tables:** [outputs/tables/master_summary_tables.md](outputs/tables/master_summary_tables.md)
 - **GridSFM NER Power-Grid Multi-Order Matrix:** [outputs/tables/gridsfm_sump_orders_of_effect.md](outputs/tables/gridsfm_sump_orders_of_effect.md)
+- **Medog–SUMP Potential, Hazards & 5-Solution Report:** [outputs/tables/medog_sump_potential_hazards.md](outputs/tables/medog_sump_potential_hazards.md)
+- **Separate Solutions & China Tier Maps Summary:** [outputs/tables/separate_solutions_and_china_tiers.md](outputs/tables/separate_solutions_and_china_tiers.md)
 - **Combined LaTeX Tables:** [outputs/tables/all_tables_combined.tex](outputs/tables/all_tables_combined.tex)
 - **Rendered 300-DPI Table PNGs:** `outputs/tables/tab1_dem_validation_brune.png` through `outputs/tables/tab8_gridsfm_sump_orders_of_effect.png`
