@@ -38,7 +38,6 @@ import numpy as np
 import pandas as pd
 import rasterio
 from matplotlib_scalebar.scalebar import ScaleBar
-from pyproj import Transformer
 from rasterio.mask import mask as rio_mask
 from rasterio.warp import Resampling, calculate_default_transform, reproject
 from rasterio.windows import from_bounds

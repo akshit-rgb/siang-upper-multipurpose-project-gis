@@ -10,6 +10,7 @@
 [![Overture + Google Buildings](https://img.shields.io/badge/Buildings-319%2C707%20Corridor%20%7C%201.05M%20State-B45309)](outputs/tables/building_deduplication_summary.json)
 [![GridSFM DC-OPF](https://img.shields.io/badge/Grid-NER%2016--Bus%20DC--OPF-7C3AED)](outputs/tables/gridsfm_sump_orders_of_effect.md)
 [![Transboundary Audit](https://img.shields.io/badge/Transboundary-Medog%20vs%20SUMP-B91C1C)](outputs/tables/medog_sump_potential_hazards.md)
+[![Publication Audit](https://img.shields.io/badge/Audit-Publication%20Ready-15803D)](outputs/tables/publication_model_audit.md)
 
 [Executive Summary](#executive-summary) • [Data Sources & APIs](DATA_SOURCES.md) • [Visual Atlas](#visual-atlas) • [Analytical Figures](#analytical-figures) • [Pipeline](#pipeline-architecture) • [FAQ](#frequently-asked-questions) • [Reproduction](#reproducing-the-audit)
 
@@ -21,7 +22,7 @@
 
 This repository provides a transparent, reproducible geospatial and power-systems audit of the proposed **Siang Upper Multipurpose Project (SUMP)** (`11,000–11,200 MW`, `280–300 m` dam height at the Parong–Dite Dime–Ugeng pour point `28.496°N, 95.100°E`, riverbed elevation `Z₀ = 244.19 m a.s.l.`) in **Upper Siang, Arunachal Pradesh, India**, paired with a **state-wide 5-basin flood-risk screening** (`Lohit`, `Kameng`, `Subansiri`, `Siang`, `Dibang`).
 
-It benchmarks a single **Mega-Dam (`280 m` / `300 m` FRL)** against a **Modular Run-of-the-River (RoR) Cascade (`15–30 m` head)**, a **Distributed Hybrid (`3.5 GW RoR + 1.5 GW Solar + 1 GW PHS`)**, **High Raised Embankments & Bank-Side Turbines**, **Non-Structural Flood Management & Border SAR/Radar (`Gelling, Bishing, Tuting`)**, and **Community Consent (`FPIC / Kebang`)** alongside **China's upstream Medog / Yarlung Tsangpo hydropower complex (`~60 GW`, ~40–50 km north of Arunachal)** across **22 open geospatial, hydrological, hazard, agricultural, and power-grid datasets** (full endpoints and provenance in **[DATA_SOURCES.md](DATA_SOURCES.md)**).
+In the late-November 2026 policy context, **China's upstream Medog / Yarlung Tsangpo hydropower complex** (`~60 GW` cascade & Great Bend tunnel concept ~40–50 km north of Arunachal Pradesh, broken ground July 2025, `~¥1–1.2T` / `~$137–168B` reported scale, `~5.5–7.0 BCM` regulating dam estimates vs. up to `~16 BCM` media figures; exact operating rules **`Unverified / Not Publicly Disclosed`**) exhibits active 2025–late-2026 satellite-observed site and diversion/preparatory works, whereas **India's SUMP** remains at the **pre-feasibility / preliminary survey stage** amid grassroots opposition from **Adi Baane Kebang / Adi Baane Kebang Uluk (ABKU)** and village *Kebang* councils demanding Free, Prior, and Informed Consent (FPIC) and non-destructive alternatives. Across **22 open geospatial, hydrological, hazard, agricultural, and power-grid datasets** (full endpoints and provenance in **[DATA_SOURCES.md](DATA_SOURCES.md)**), this repository benchmarks SUMP against a **Modular Run-of-the-River (RoR) Cascade (`15–30 m` head)**, a **Distributed Hybrid (`3.5 GW RoR + 1.5 GW Solar + 1 GW PHS`)**, **High Raised Embankments & Bank-Side Turbines**, **Non-Structural Flood Management & Border SAR/Radar (`Gelling, Bishing, Tuting`)**, and **Community Consent (`FPIC / ABKU–Kebang`)**.
 
 ---
 
@@ -62,45 +63,69 @@ It benchmarks a single **Mega-Dam (`280 m` / `300 m` FRL)** against a **Modular 
 
 ## Visual Atlas
 
-All cartographic outputs are rendered at **300 DPI** with multi-directional hillshading, metric scalebars, north arrows, and Arunachal Pradesh / NE India locator insets.
-
-### Map 1 — Upper Siang Submergence: Mega-Dam (`280 m / 300 m`) vs. Modular RoR (`15–30 m`)
-![Map 1: Mega-Dam vs Modular RoR Submergence](outputs/maps/map1_mega_vs_modular.png)
-
-### Map 2 — Arunachal Pradesh 5-Basin HAND (`<= 5 m` & `<= 10 m`) Flood-Risk Screening
-![Map 2: Arunachal Pradesh 5-Basin Flood Risk](outputs/maps/map2_arunachal_5basin_flood.png)
+All cartographic outputs are rendered at **300 DPI** with multi-directional hillshading, metric scalebars, north arrows, and Arunachal Pradesh / NE India locator insets. To prevent callout swaps from legacy duplicate filename prefixes (`chart4_*` and `map5_*`), all primary figures are indexed sequentially as **`Fig. 1`–`Fig. 14`** (plus **`Fig. S1`–`Fig. S8`** for individual solution and China tier maps):
 
 <details>
-<summary><strong>View Maps 3, 4 & 5 (Transboundary Seismic/GLOF Hazards, Resettlement Suitability, and Cultivation Loss)</strong></summary>
+<summary><strong>Manuscript Figure Registry (<code>Fig. 1</code>–<code>Fig. 14</code> &amp; <code>Fig. S1</code>–<code>Fig. S8</code> — Disambiguating <code>chart4_*</code> &amp; <code>map5_*</code>)</strong></summary>
 
-#### Map 3 — Transboundary Seismic Zone V, Active Faults & Upstream Glacial Lake / GLOF Hazards
-![Map 3: Transboundary Hazards](outputs/maps/map3_transboundary_hazards.png)
+| Manuscript ID | Output File | Scope & Notes |
+| --- | --- | --- |
+| **Fig. 1** | `outputs/maps/map1_mega_vs_modular.png` | Upper Siang Mega-Dam (`280/300 m`) vs. Modular RoR (`22.5 m`) submergence |
+| **Fig. 2** | `outputs/maps/map2_arunachal_5basin_flood.png` | Arunachal Pradesh 5-basin `HAND <= 5 m / 10 m` flood screening |
+| **Fig. 3** | `outputs/maps/map3_transboundary_hazards.png` | Seismic Zone V, `GEM` faults, `HMA` glacial lakes & `HMAGLOFDB` |
+| **Fig. 4** | `outputs/maps/map4_resettlement_suitability.png` | Upper Siang `>= 10 ha` arable resettlement suitability (`0.72x–0.74x` deficit) |
+| **Fig. 5** | `outputs/maps/map5_ftw_and_cultivation_loss.png` | *Legacy `map5_` #1:* `FTW 2024` + `WorldCover`/`Dynamic World` cultivation loss |
+| **Fig. 6** | `outputs/maps/map5_transboundary_siang_impact.png` | *Legacy `map5_` #2:* Transboundary Medog–Gelling–Siang–D'Ering corridor |
+| **Fig. 7** | `outputs/maps/map10_medog_sump_surge_drought_solutions.png` | Medog–SUMP surge/drought risk, gorge slope limits & border SAR nodes |
+| **Fig. 8** | `outputs/charts/chart1_volume_and_brune.png` | `COP30` Elevation–Area–Volume curve & 50-yr Brune decay |
+| **Fig. 9** | `outputs/charts/chart2_exposure_per_1000mw.png` | Normalized exposure per `1,000 MW` (Mega-Dam vs. Modular RoR) |
+| **Fig. 10** | `outputs/charts/chart3_hydrology_rainfall_swot.png` | `IMD 2020–2025` monsoon peaks & `NASA SWOT` WSE observations |
+| **Fig. 11** | `outputs/charts/chart4_cultivation_and_ftw_loss.png` | *Legacy `chart4_` #1:* District & 5-basin cropland loss (`WorldCover`/`DW`/`FTW`) |
+| **Fig. 12** | `outputs/charts/chart4_gridsfm_sump_effects.png` | *Legacy `chart4_` #2:* `GridSFM` NER demand anchors & 16-bus DC-OPF loading |
+| **Fig. 13** | `outputs/charts/chart6_china_medog_siang_impact.png` | Longitudinal profile, surge cushion days, district HAND & 3-option policy matrix |
+| **Fig. 14** | `outputs/charts/chart10_potential_vs_hazards_solutions.png` | Water Bomb vs. Artificial Drought dilution, contested shield & 5-solution matrix |
+| **Fig. S1–S5** | `outputs/maps/map_sol0_*.png` .. `map_sol4_*.png` | Individual 300-DPI maps for Solutions 0–4 (`mod10`) |
+| **Fig. S6–S8** | `outputs/maps/map_china_tier1_*.png` .. `tier3_*.png` | Individual 300-DPI maps for China Medog Tiers 1–3 (`mod10`) |
 
-#### Map 4 — Upper Siang Land-for-Land Arable Resettlement Suitability (`>= 10 ha` Contiguous Blocks)
-![Map 4: Resettlement Suitability](outputs/maps/map4_resettlement_suitability.png)
+</details>
 
-#### Map 5 — FTW 2024 India & Multi-Epoch Cultivation Cover Loss (`WorldCover 2021` + `Dynamic World 2025–2026`)
-![Map 5: FTW & Cultivation Loss](outputs/maps/map5_ftw_and_cultivation_loss.png)
+### Fig. 1 — Upper Siang Submergence: Mega-Dam (`280 m / 300 m`) vs. Modular RoR (`15–30 m`)
+![Fig. 1: Mega-Dam vs Modular RoR Submergence](outputs/maps/map1_mega_vs_modular.png)
 
-#### Map 5B — Transboundary Yarlung Tsangpo / Medog to Siang Corridor
-![Map 5B: Transboundary Siang Impact](outputs/maps/map5_transboundary_siang_impact.png)
+### Fig. 2 — Arunachal Pradesh 5-Basin HAND (`<= 5 m` & `<= 10 m`) Flood-Risk Screening
+![Fig. 2: Arunachal Pradesh 5-Basin Flood Risk](outputs/maps/map2_arunachal_5basin_flood.png)
 
-#### Map 10 — Medog–SUMP Surge/Drought Hazards, Gorge Limits & Border SAR Nodes
-![Map 10: Medog-SUMP Hazards & Solutions](outputs/maps/map10_medog_sump_surge_drought_solutions.png)
+<details>
+<summary><strong>View Figs. 3–7 (Seismic/GLOF, Resettlement, Cultivation Loss, Transboundary Corridor &amp; Medog–SUMP Solutions)</strong></summary>
+
+#### Fig. 3 — Transboundary Seismic Zone V, Active Faults & Upstream Glacial Lake / GLOF Hazards
+![Fig. 3: Transboundary Hazards](outputs/maps/map3_transboundary_hazards.png)
+
+#### Fig. 4 — Upper Siang Land-for-Land Arable Resettlement Suitability (`>= 10 ha` Contiguous Blocks)
+![Fig. 4: Resettlement Suitability](outputs/maps/map4_resettlement_suitability.png)
+
+#### Fig. 5 — FTW 2024 India & Multi-Epoch Cultivation Cover Loss (`map5_ftw_and_cultivation_loss.png`)
+![Fig. 5: FTW & Cultivation Loss](outputs/maps/map5_ftw_and_cultivation_loss.png)
+
+#### Fig. 6 — Transboundary Yarlung Tsangpo / Medog to Siang Corridor (`map5_transboundary_siang_impact.png`)
+![Fig. 6: Transboundary Siang Impact](outputs/maps/map5_transboundary_siang_impact.png)
+
+#### Fig. 7 — Medog–SUMP Surge/Drought Hazards, Gorge Limits & Border SAR Nodes (`map10_medog_sump_surge_drought_solutions.png`)
+![Fig. 7: Medog-SUMP Hazards & Solutions](outputs/maps/map10_medog_sump_surge_drought_solutions.png)
 
 </details>
 
 <details>
-<summary><strong>View Individual Solution Maps (<code>map_sol0</code>–<code>map_sol4</code>) &amp; China Dam Size-Tier Maps (<code>map_china_tier1</code>–<code>tier3</code>)</strong></summary>
+<summary><strong>View Supplementary Maps <code>Fig. S1</code>–<code>Fig. S8</code> (<code>map_sol0</code>–<code>map_sol4</code> &amp; <code>map_china_tier1</code>–<code>tier3</code>)</strong></summary>
 
-- **Solution 0 — SUMP Mega-Dam (`280–300 m`, `11 GW`, `~9.2 BCM`):** ![Solution 0](outputs/maps/map_sol0_sump_megadam.png)
-- **Solution 1 — Smaller / Modular RoR Cascade (44-project cumulative, muck & `<25 MW` EIA gaps):** ![Solution 1](outputs/maps/map_sol1_modular_ror_cascade.png)
-- **Solution 2 — High Raised Embankments & Bank-Side Turbines (`Pasighat–Geku–Tuting–Gelling` slope/fault limits):** ![Solution 2](outputs/maps/map_sol2_embankments_bank_turbines.png)
-- **Solution 3 — Non-Structural Flood Mgmt, Border SAR/Radar (`Gelling, Bishing, Tuting`) & TEIA Diplomacy:** ![Solution 3](outputs/maps/map_sol3_nonstructural_radar_diplomacy.png)
-- **Solution 4 — Community Consent (`FPIC / Kebang`) & Land-for-Land Resettlement (`>= 10 ha` blocks):** ![Solution 4](outputs/maps/map_sol4_fpic_kebang_resettlement.png)
-- **China Tier 1 — Phased / Partial Medog Cascade (`~20–30 GW`, `~3.0 BCM`):** ![China Tier 1](outputs/maps/map_china_tier1_phased_cascade.png)
-- **China Tier 2 — Baseline `~60 GW` Medog Complex (`Jul 2025`, `~5.5–7.0 BCM`):** ![China Tier 2](outputs/maps/map_china_tier2_baseline_medog.png)
-- **China Tier 3 — High-Surge (`~16.0 BCM`) & Compound Syntaxis GLOF/Landslide Stress (`Yigong 2000`, `Sedongpu '17–'21`):** ![China Tier 3](outputs/maps/map_china_tier3_high_surge_stress.png)
+- **Fig. S1 (`map_sol0_sump_megadam.png`) — Solution 0: SUMP Mega-Dam (`280–300 m`, `11 GW`, `~9.2 BCM`):** ![Fig. S1](outputs/maps/map_sol0_sump_megadam.png)
+- **Fig. S2 (`map_sol1_modular_ror_cascade.png`) — Solution 1: Smaller / Modular RoR Cascade (44-project cumulative, muck & `<25 MW` EIA gaps):** ![Fig. S2](outputs/maps/map_sol1_modular_ror_cascade.png)
+- **Fig. S3 (`map_sol2_embankments_bank_turbines.png`) — Solution 2: High Raised Embankments & Bank-Side Turbines (`Pasighat–Geku–Tuting–Gelling` slope/fault limits):** ![Fig. S3](outputs/maps/map_sol2_embankments_bank_turbines.png)
+- **Fig. S4 (`map_sol3_nonstructural_radar_diplomacy.png`) — Solution 3: Non-Structural Flood Mgmt, Border SAR/Radar (`Gelling, Bishing, Tuting`) & TEIA Diplomacy:** ![Fig. S4](outputs/maps/map_sol3_nonstructural_radar_diplomacy.png)
+- **Fig. S5 (`map_sol4_fpic_kebang_resettlement.png`) — Solution 4: Community Consent (`FPIC / ABKU–Kebang`) & Land-for-Land Resettlement (`>= 10 ha` blocks):** ![Fig. S5](outputs/maps/map_sol4_fpic_kebang_resettlement.png)
+- **Fig. S6 (`map_china_tier1_phased_cascade.png`) — China Tier 1: Phased / Partial Medog Cascade (`~20–30 GW`, `~3.0 BCM`):** ![Fig. S6](outputs/maps/map_china_tier1_phased_cascade.png)
+- **Fig. S7 (`map_china_tier2_baseline_medog.png`) — China Tier 2: Baseline `~60 GW` Medog Complex (`Jul 2025`, `~5.5–7.0 BCM`):** ![Fig. S7](outputs/maps/map_china_tier2_baseline_medog.png)
+- **Fig. S8 (`map_china_tier3_high_surge_stress.png`) — China Tier 3: High-Surge (`~16.0 BCM`) & Compound Syntaxis GLOF/Landslide Stress (`Yigong 2000`, `Sedongpu '17–'21`):** ![Fig. S8](outputs/maps/map_china_tier3_high_surge_stress.png)
 
 </details>
 
@@ -108,29 +133,29 @@ All cartographic outputs are rendered at **300 DPI** with multi-directional hill
 
 ## Analytical Figures
 
-### Reservoir Elevation–Volume Curve & 50-Year Brune Sedimentation Decay
-![Chart 1: E-A-V Curve and Brune Sedimentation Decay](outputs/charts/chart1_volume_and_brune.png)
+### Fig. 8 — Reservoir Elevation–Volume Curve & 50-Year Brune Sedimentation Decay
+![Fig. 8: E-A-V Curve and Brune Sedimentation Decay](outputs/charts/chart1_volume_and_brune.png)
 
-### NER Power Grid & SUMP Evacuation Stress Screening (`GridSFM` Open-Data Testbed)
-![Chart 4: GridSFM NER Power Grid and SUMP Effects](outputs/charts/chart4_gridsfm_sump_effects.png)
+### Fig. 12 — NER Power Grid & SUMP Evacuation Stress Screening (`chart4_gridsfm_sump_effects.png`)
+![Fig. 12: GridSFM NER Power Grid and SUMP Effects](outputs/charts/chart4_gridsfm_sump_effects.png)
 
 <details>
-<summary><strong>View Charts 2, 3 & 4 (Exposure per 1,000 MW, IMD/SWOT Hydrology, and Cultivation Loss)</strong></summary>
+<summary><strong>View Figs. 9–11, 13 &amp; 14 (Exposure per 1,000 MW, IMD/SWOT Hydrology, Cultivation Loss, Medog Impact &amp; 5 Solutions)</strong></summary>
 
-#### Chart 2 — Normalized Exposure per `1,000 MW` (Mega-Dam vs. Modular RoR)
-![Chart 2: Exposure per 1000 MW](outputs/charts/chart2_exposure_per_1000mw.png)
+#### Fig. 9 — Normalized Exposure per `1,000 MW` (Mega-Dam vs. Modular RoR)
+![Fig. 9: Exposure per 1000 MW](outputs/charts/chart2_exposure_per_1000mw.png)
 
-#### Chart 3 — IMD Siang Monsoon Rainfall (`2020–2025`) & NASA SWOT Water Surface Elevation (`WSE`)
-![Chart 3: Hydrology, Rainfall & SWOT](outputs/charts/chart3_hydrology_rainfall_swot.png)
+#### Fig. 10 — IMD Siang Monsoon Rainfall (`2020–2025`) & NASA SWOT Water Surface Elevation (`WSE`)
+![Fig. 10: Hydrology, Rainfall & SWOT](outputs/charts/chart3_hydrology_rainfall_swot.png)
 
-#### Chart 4 — Cultivation Cover Loss & FTW 2024 Coverage Comparison
-![Chart 4: Cultivation & FTW Loss](outputs/charts/chart4_cultivation_and_ftw_loss.png)
+#### Fig. 11 — Cultivation Cover Loss & FTW 2024 Coverage Comparison (`chart4_cultivation_and_ftw_loss.png`)
+![Fig. 11: Cultivation & FTW Loss](outputs/charts/chart4_cultivation_and_ftw_loss.png)
 
-#### Chart 6 — China Medog Complex & Potential Arunachal / Siang Impacts
-![Chart 6: China Medog Siang Impact](outputs/charts/chart6_china_medog_siang_impact.png)
+#### Fig. 13 — China Medog Complex & Potential Arunachal / Siang Impacts (`chart6_china_medog_siang_impact.png`)
+![Fig. 13: China Medog Siang Impact](outputs/charts/chart6_china_medog_siang_impact.png)
 
-#### Chart 10 — Medog vs. SUMP: Water Bomb, Artificial Drought, Contested Shield & 5 Solutions
-![Chart 10: Potential vs Hazards & Solutions](outputs/charts/chart10_potential_vs_hazards_solutions.png)
+#### Fig. 14 — Medog vs. SUMP: Water Bomb, Artificial Drought, Contested Shield & 5 Solutions (`chart10_potential_vs_hazards_solutions.png`)
+![Fig. 14: Potential vs Hazards & Solutions](outputs/charts/chart10_potential_vs_hazards_solutions.png)
 
 </details>
 
@@ -148,7 +173,7 @@ flowchart LR
     C1 & C2 & C3 & C4 --> C5["Mod 5: 300-DPI Maps & Charts<br/>mod5_maps_charts_latex.py"]
     C1 & C2 & C3 --> C6["Mod 6: FTW 2024 & Cropland<br/>mod6_ftw_cultivation_loss.py"]
     C1 & C2 & C4 & C6 --> C7["Mod 7: GridSFM NER DC-OPF<br/>gridsfm_ner_sump_analysis.py"]
-    C5 & C6 & C7 --> C9["Mod 9–10: Medog–SUMP Hazards & Tier Maps<br/>mod_china_medog_siang_impact.py<br/>mod9_medog_sump_potential_hazards_gis.py<br/>mod10_separate_solution_and_china_size_maps.py"]
+    C5 & C6 & C7 --> C9["Mod 9–11: Medog–SUMP Hazards, Tier Maps & Pub Audit<br/>mod_china_medog_siang_impact.py<br/>mod9_medog_sump_potential_hazards_gis.py<br/>mod10_separate_solution_and_china_size_maps.py<br/>mod11_publication_model_audit.py"]
     C9 --> D["Outputs<br/>outputs/maps · outputs/charts · outputs/tables<br/>export_latex_tables.py · render_latex_to_png.py"]
 ```
 
@@ -196,10 +221,10 @@ flowchart LR
 - **1st-Order Overload:** `11,000 MW` wet-monsoon injection (`2.68x` NER peak) forces `12,400 MW` toward the Siliguri neck, producing **`349.2%` max corridor loading** across `9` overloaded branches and failing `N-1` contingency screening without dedicated multi-GW `±800 kV` HVDC links.
 - **2nd/3rd-Order Advantage of Modular/Hybrid:** A `4.4 GW` Modular RoR Cascade or `3.5 GW RoR + 1.5 GW Solar + 1.0 GW PHS` hybrid maintains **`100.0%` thermal & `N-1` feasibility** with staged `400 kV` reinforcement, offsets dry-winter lean hydro (`~28% PLF`), and avoids single-point `11 GW` seismic/GLOF outage concentration.
 
-### 7. Medog–SUMP Transboundary Hazards, Contested Shield & 5-Solution Matrix (`mod9_medog_sump_potential_hazards_gis.py`, `mod10_separate_solution_and_china_size_maps.py`)
-- **Upstream Unknowns (`Unverified / Not Publicly Disclosed`):** China's Medog complex (`Jul 2025` groundbreaking; `~60 GW`; `~¥1–1.2T` / `~$137–168B`; regulating storage estimates `~5.5–7.0 BCM`, media up to `~16.0 BCM`) has no publicly disclosed DPR, reservoir volume, rule curves, sediment flushing schedule, or real-time telemetry feed.
-- **Transboundary Flow & Dilution (`HydroRIVERS v10`):** Yarlung inflow at Gelling (`2,879.0 m³/s`, `90.85 BCM/yr`) accounts for **100%** at the border, dropping to **79.3%** at SUMP (`3,631.4 m³/s`), **57.9%** at Pasighat (`4,975.1 m³/s`), **34.2%** at Sadiya Confluence (`8,424.3 m³/s` after Dibang + Lohit), and **15.3%** at Guwahati/Pandu (`18,850.4 m³/s`). Consequently, `-50%` to `-75%` lean-season withholding cuts Upper Siang flow by **`-39.6%` to `-59.5%`** at SUMP and **`-28.9%` to `-43.4%`** at Pasighat (starving `D'Ering WLS`), while diluting downstream.
-- **Contested "Water Bomb" Shield & 5 Solutions:** SUMP's `2.78–3.09 BCM` top-20 m active cushion drops to **`0.0 days`** if kept full for `11 GW` generation and decays `46.8%–54.9%` by Year 50; a `50%` release from a `7.0 BCM` tier (`3.50 BCM`) or `16.0 BCM` breach (`16.00 BCM`) exceeds the active cushion (`113.1%–517.1%`). Full matrices across all 5 solution pathways—`(a)` SUMP Mega-Dam, `(b)` Modular RoR / Distributed (`44`-project `513.8 km` river + `1,630 lakh m³` muck + `<25 MW` EIA gap), `(c)` Embankments & Bank-Side Turbines (`59.2%` slopes `>25°` & `40.96 km` `GEM` faults `<=10 km` in `Geku–Gelling`), `(d)` Non-Structural + Border SAR (`Gelling, Bishing, Tuting`) & TEIA Diplomacy, and `(e)` `FPIC / Kebang` Consent—are documented in **[outputs/tables/medog_sump_potential_hazards.md](outputs/tables/medog_sump_potential_hazards.md)** and **[outputs/tables/separate_solutions_and_china_tiers.md](outputs/tables/separate_solutions_and_china_tiers.md)**.
+### 7. Medog–SUMP Transboundary Hazards, Contested Shield & 5-Solution Matrix (`mod9_medog_sump_potential_hazards_gis.py`, `mod10_separate_solution_and_china_size_maps.py`, `mod11_publication_model_audit.py`)
+- **Stage Asymmetry & Unknowns (Late-November 2026 Context):** China's Medog complex (`Jul 2025` groundbreaking; `~60 GW`; `~¥1–1.2T` / `~$137–168B`; regulating storage estimates `~5.5–7.0 BCM`, media up to `~16.0 BCM`) shows active 2025–late-2026 satellite-observed site and diversion/preparatory works, yet its DPR, reservoir volume, rule curves, sediment flushing schedule, and real-time telemetry remain **`Unverified / Not Publicly Disclosed`**. By contrast, India's proposed SUMP (`~11,000–11,200 MW`, `~280–300 m`, `~9.2 BCM` live) remains at the **pre-feasibility / survey stage** amid sustained protests and demands by **Adi Baane Kebang / Adi Baane Kebang Uluk (ABKU)** and village *Kebang* councils opposing unconsented drilling/surveys without FPIC.
+- **Upper Siang / Arunachal vs. Assam Hydrological Dilution Gradient (`HydroRIVERS v10`):** Yarlung inflow at Gelling (`2,879.0 m³/s`, `90.85 BCM/yr`) accounts for **100%** at the border, dropping to **79.3%** at SUMP (`3,631.4 m³/s`), **57.9%** at Pasighat (`4,975.1 m³/s`), **34.2%** at Sadiya Confluence (`8,424.3 m³/s` after Dibang `1,282.1 m³/s` + Lohit `1,434.6 m³/s`), and **15.3%** at Guwahati/Pandu (`18,850.4 m³/s` after Subansiri `2,090.5 m³/s` & Kameng `621.3 m³/s`). This creates a sharp **Assam–Arunachal policy asymmetry**: Upper Siang/Arunachal bears 100% of direct reservoir displacement (`14,099–14,931` WorldPop, `0.72x–0.74x` arable deficit) and acute lean-season cuts (`-39.6%` to `-59.5%` at SUMP under `-50%` to `-75%` upstream withholding), while downstream Assam sees stronger tributary dilution during lean flows (`-7.6%` to `-11.5%` at Guwahati) yet remains vulnerable to flood-season spillway amplification if SUMP is held full (`0.0 days` cushion).
+- **Contested "Water Bomb" Shield & 5 Solutions:** SUMP's `2.78–3.09 BCM` top-20 m active cushion drops to **`0.0 days`** if kept full for `11 GW` generation and decays `46.8%–54.9%` by Year 50; a `50%` release from a `7.0 BCM` tier (`3.50 BCM`) or `16.0 BCM` breach (`16.00 BCM`) exceeds the active cushion (`113.1%–517.1%`). Full matrices across all 5 solution pathways—`(a)` SUMP Mega-Dam, `(b)` Modular RoR / Distributed (`44`-project `513.8 km` river + `1,630 lakh m³` muck + `<25 MW` EIA gap), `(c)` Embankments & Bank-Side Turbines (`59.2%` slopes `>25°` & `40.96 km` `GEM` faults `<=10 km` in `Geku–Gelling`), `(d)` Non-Structural + Border SAR (`Gelling, Bishing, Tuting`) & TEIA Diplomacy, and `(e)` `FPIC / ABKU–Kebang` Consent—plus the publication sensitivity audit (`slope 10°/15°/20°` × `5/10 ha` resettlement sensitivity, SWOT reach-scatter filtering, and Brune `1.20` vs `1.25 t/m³` cross-check) are documented in **[outputs/tables/medog_sump_potential_hazards.md](outputs/tables/medog_sump_potential_hazards.md)**, **[outputs/tables/separate_solutions_and_china_tiers.md](outputs/tables/separate_solutions_and_china_tiers.md)**, and **[outputs/tables/publication_model_audit.md](outputs/tables/publication_model_audit.md)**.
 
 ---
 
@@ -228,10 +253,11 @@ Flood screening combines **HydroRIVERS v10**, **WhiteboxTools HAND**, **JRC Glob
 
 ```text
 siang-upper-multipurpose-project-gis/
-├── README.md                         # Overview, visual atlas, findings & FAQ
+├── README.md                         # Overview, visual atlas, figure registry, findings & FAQ
 ├── DATA_SOURCES.md                   # Complete 22-dataset provenance, APIs & endpoints
 ├── CITATION.cff                      # Citation metadata (GitHub Cite widget)
 ├── codemeta.json                     # JSON-LD / Schema.org software & dataset metadata
+├── requirements.txt                  # Tested Python 3.13 geospatial & optimization dependencies
 ├── .gitignore                        # Excludes ~5.7 GB raw rasters, GPKGs, ZIPs & external clones
 ├── scripts/
 │   ├── sump_common.py                # Shared CRS, bboxes, pour point & dataset discovery
@@ -250,13 +276,14 @@ siang-upper-multipurpose-project-gis/
 │   ├── mod_china_medog_siang_impact.py # Transboundary Medog -> Siang baseline impact
 │   ├── mod9_medog_sump_potential_hazards_gis.py # Water Bomb / Drought, Contested Shield & 5 Solutions
 │   ├── mod10_separate_solution_and_china_size_maps.py # 8 separate Solution & China Tier maps
+│   ├── mod11_publication_model_audit.py # Model accuracy, sensitivity & instructor readiness audit
 │   ├── export_latex_tables.py        # Publication LaTeX table exporter (tab1–tab8)
 │   ├── render_latex_to_png.py        # LaTeX/table rendering to 300-DPI PNG
 │   ├── run_all_modules.py            # Sequential runner for Modules 1–5
 │   └── run_full_audit_pipeline.py    # End-to-end orchestrator
 └── outputs/
-    ├── maps/                         # map1–map10, map_sol0–sol4, map_china_tier1–tier3 (300 DPI)
-    ├── charts/                       # chart1–chart10 (300-DPI PNGs)
+    ├── maps/                         # Fig. 1–7 (map1–10) & Fig. S1–S8 (map_sol0–4, map_china_tier1–3)
+    ├── charts/                       # Fig. 8–14 (chart1–10, 300-DPI PNGs)
     └── tables/                       # CSVs, JSON summaries, .tex/.png tables & .md reports
 ```
 
@@ -268,7 +295,7 @@ siang-upper-multipurpose-project-gis/
 
 ### 1. Environment Setup
 ```bash
-pip install geopandas rasterio shapely pyproj numpy pandas scipy matplotlib cartopy matplotlib-scalebar duckdb whitebox networkx requests mercantile open-buildings
+pip install -r requirements.txt
 ```
 
 ### 2. Fetch Open Datasets & Deduplicate Buildings
@@ -288,8 +315,14 @@ python scripts/gridsfm_ner_sump_analysis.py
 python scripts/mod_china_medog_siang_impact.py
 python scripts/mod9_medog_sump_potential_hazards_gis.py
 python scripts/mod10_separate_solution_and_china_size_maps.py
+python scripts/mod11_publication_model_audit.py
 python scripts/export_latex_tables.py
 python scripts/render_latex_to_png.py
+```
+
+Or run the orchestrated end-to-end pipeline:
+```bash
+python scripts/run_full_audit_pipeline.py
 ```
 
 ---
@@ -301,5 +334,6 @@ python scripts/render_latex_to_png.py
 - **GridSFM NER Power-Grid Multi-Order Matrix:** [outputs/tables/gridsfm_sump_orders_of_effect.md](outputs/tables/gridsfm_sump_orders_of_effect.md)
 - **Medog–SUMP Potential, Hazards & 5-Solution Report:** [outputs/tables/medog_sump_potential_hazards.md](outputs/tables/medog_sump_potential_hazards.md)
 - **Separate Solutions & China Tier Maps Summary:** [outputs/tables/separate_solutions_and_china_tiers.md](outputs/tables/separate_solutions_and_china_tiers.md)
+- **Publication Model Accuracy, Sensitivity & Reviewer Audit:** [outputs/tables/publication_model_audit.md](outputs/tables/publication_model_audit.md)
 - **Combined LaTeX Tables:** [outputs/tables/all_tables_combined.tex](outputs/tables/all_tables_combined.tex)
 - **Rendered 300-DPI Table PNGs:** `outputs/tables/tab1_dem_validation_brune.png` through `outputs/tables/tab8_gridsfm_sump_orders_of_effect.png`

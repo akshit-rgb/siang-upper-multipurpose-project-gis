@@ -20,7 +20,10 @@ STEPS = [
     ("Module 5: Maps, Charts & Summary Tables", SCRIPTS / "mod5_maps_charts_latex.py"),
     ("Module 6: FTW 2024 & Cultivation Loss", SCRIPTS / "mod6_ftw_cultivation_loss.py"),
     ("Module 7: GridSFM NER & SUMP Analysis", SCRIPTS / "gridsfm_ner_sump_analysis.py"),
+    ("Module 8: China Medog-Siang Transboundary Impact", SCRIPTS / "mod_china_medog_siang_impact.py"),
     ("Module 9: Medog-SUMP Potential & Hazards", SCRIPTS / "mod9_medog_sump_potential_hazards_gis.py"),
+    ("Module 10: Separate Solution & China Tier Maps", SCRIPTS / "mod10_separate_solution_and_china_size_maps.py"),
+    ("Module 11: Publication Model & Sensitivity Audit", SCRIPTS / "mod11_publication_model_audit.py"),
     ("Export Separate LaTeX Tables", SCRIPTS / "export_latex_tables.py"),
     ("Render Separate LaTeX Tables to 300-DPI PNG", SCRIPTS / "render_latex_to_png.py"),
 ]
